@@ -1,0 +1,87 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: clip;
+  background: #fff;
+  color: #000;
+}
+
+.stage {
+  --portrait-width: 50cqw;
+  --portrait-crop: 13.15cqw;
+  --artwork-bottom: 0px;
+
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  width: min(100vw, 169.5svh);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.artwork {
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--artwork-bottom);
+  aspect-ratio: 512 / 302;
+}
+
+.title {
+  margin: 0;
+  font-weight: 800;
+}
+
+.letter {
+  position: absolute;
+  line-height: 0.85;
+  translate: -50% -50%;
+}
+
+.year,
+.name {
+  position: absolute;
+  margin: 0;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.year {
+  top: 5.7%;
+  left: 70.5%;
+  color: #cdb9a3;
+  font-size: clamp(1.25rem, 6.25cqw, 6.5rem);
+}
+
+.name {
+  z-index: 2;
+  top: 53.6%;
+  left: 17.1%;
+  color: #8a6f52;
+  font-size: clamp(0.475rem, 2.05cqw, 2.15rem);
+  text-transform: uppercase;
+}
+
+.portrait {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: calc(-1 * var(--portrait-crop));
+  width: var(--portrait-width);
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+}
+
+@media (max-aspect-ratio: 3/4) {
+  .stage {
+    --portrait-width: 98cqw;
+    --portrait-crop: 0px;
+    --artwork-bottom: 68.5cqw;
+  }
+
+  .name {
+    left: 15.5%;
+  }
+}

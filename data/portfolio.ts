@@ -11,6 +11,7 @@ export type PortfolioProject = {
 };
 
 export type Portfolio = {
+  heroTitle: string;
   name: string;
   year: string;
   focus: string[];
@@ -44,6 +45,7 @@ export type Portfolio = {
 };
 
 export const portfolio: Portfolio = {
+  heroTitle: "Portfolio",
   name: "Ashmi Jayasinghe",
   year: "’27",
   focus: ["Business Analytics", "Software Engineering"],
