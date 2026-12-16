@@ -1,10 +1,20 @@
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: 100svh;
+  min-height: calc(100svh - var(--nav-height));
   overflow: clip;
   background: #fff;
   color: #000;
+}
+
+.hero::after {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, #fff);
+  pointer-events: none;
+  content: "";
 }
 
 .stage {
@@ -15,7 +25,7 @@
   position: absolute;
   inset-block: 0;
   inset-inline: 0;
-  width: min(100vw, 169.5svh);
+  width: min(100%, calc((100svh - var(--nav-height)) * 1.695));
   margin-inline: auto;
   container-type: inline-size;
 }
@@ -76,9 +86,9 @@
 
 @media (max-aspect-ratio: 3/4) {
   .stage {
-    --portrait-width: 98cqw;
+    --portrait-width: min(98cqw, calc((100svh - var(--nav-height)) * 0.75));
     --portrait-crop: 0px;
-    --artwork-bottom: 68.5cqw;
+    --artwork-bottom: calc(var(--portrait-width) * 1.153 - 44.5cqw);
   }
 
   .name {

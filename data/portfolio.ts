@@ -44,6 +44,28 @@ export type Portfolio = {
   };
 };
 
+const skillCategories: Record<keyof Portfolio["skills"], string> = {
+  languages: "Languages",
+  frameworksAndLibraries: "Frameworks & Libraries",
+  databases: "Databases",
+  cloudDevOpsAndVersionControl: "Cloud/DevOps & Version Control",
+  networkingAndSecurity: "Networking & Security",
+};
+
+export const portfolioLabels = {
+  navigation: "Portfolio navigation",
+  about: "About",
+  aboutHeading: "About Me",
+  education: "Education",
+  skills: "Skills",
+  focus: "Focus",
+  lookingFor: "Looking for",
+  viewProfile: "View Profile",
+  viewPortfolio: "View Portfolio",
+  projectsComingSoon: "Projects coming soon",
+  skillCategories,
+};
+
 export const portfolio: Portfolio = {
   heroTitle: "Portfolio",
   name: "Ashmi Jayasinghe",

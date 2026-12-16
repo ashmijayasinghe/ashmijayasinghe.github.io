@@ -1,0 +1,173 @@
+.about {
+  --tan: #8a6f52;
+
+  overflow: clip;
+  color: #171717;
+  background: linear-gradient(#fff, #f8f5f1 42%, #f8f5f1 65%, #fff);
+}
+
+.layout {
+  display: grid;
+  gap: 1rem;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+.copy {
+  min-width: 0;
+  padding-block-start: clamp(3.5rem, 7vw, 6rem);
+}
+
+.title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+
+.lead {
+  margin-block-start: 1.25rem;
+  color: #433c34;
+  font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+.body {
+  margin-block-start: 1rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.facts {
+  display: grid;
+  gap: 0.7rem;
+  margin-block-start: 1.5rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid #cdb9a3;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.fact dt {
+  color: var(--tan);
+  font-weight: 700;
+}
+
+.fact dd::first-letter {
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 1.75rem;
+}
+
+.button {
+  display: inline-flex;
+  flex: 0 1 clamp(9rem, 25vw, 10rem);
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid;
+  border-radius: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.button span {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.primary {
+  color: #fff;
+  background: #000;
+  border-color: #000;
+}
+
+.secondary {
+  color: #000;
+  border-color: var(--tan);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--tan);
+  outline-offset: 3px;
+}
+
+.portrait {
+  display: block;
+  align-self: end;
+  justify-self: center;
+  width: min(100%, 33rem);
+  height: auto;
+  filter: drop-shadow(0.45rem 0.65rem 1.25rem rgb(56 42 29 / 20%));
+}
+
+@media (min-width: 52rem) {
+  .layout {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .copy {
+    grid-area: 1 / 2;
+    align-self: center;
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .portrait {
+    grid-area: 1 / 1;
+  }
+
+  .button {
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .button {
+      transition: translate 180ms ease, box-shadow 180ms ease;
+    }
+
+    .button:hover {
+      translate: 0 -2px;
+      box-shadow: 0 0.4rem 0.8rem rgb(56 42 29 / 12%);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .copy {
+      animation: fade-up 1ms ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0.72;
+    translate: 0 0.875rem;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
