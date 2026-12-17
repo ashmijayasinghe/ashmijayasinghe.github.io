@@ -31,6 +31,8 @@ export type Portfolio = {
     github: string;
     linkedin: string;
     resumeUrl: string;
+    contactImage: string;
+    web3formsKey: string;
   };
   skills: PortfolioSkillGroup[];
   projects: PortfolioProject[];
@@ -62,8 +64,8 @@ export const portfolioLabels = {
   viewPortfolio: "View Portfolio",
   projects: "Projects",
   contact: "Contact",
-  contactHeading: "Let's Connect",
-  contactIntro: "I'm looking for an internship. Feel free to get in touch.",
+  contactHeading: "Get in touch",
+  contactIntro: "I'm looking for an internship. Send me a message and I'll get back to you.",
   contactEmail: "Email",
   contactLinkedIn: "LinkedIn",
   contactGitHub: "GitHub",
@@ -72,6 +74,13 @@ export const portfolioLabels = {
   copyEmailFailed: "Couldn't copy the email. You can select the address.",
   viewResume: "View Resume",
   downloadResume: "Download Resume",
+  contactFirstName: "First Name",
+  contactLastName: "Last Name",
+  contactMessage: "Message",
+  contactSubmit: "Submit",
+  contactSending: "Sending…",
+  contactSent: "Thanks for your message. I'll get back to you soon.",
+  contactSendFailed: "Your message couldn't be sent. Please try again.",
   worksHeading: "My Works",
   worksSubtitle: "Projects I’m working on.",
   previousProject: "Previous project",
@@ -100,6 +109,8 @@ export const portfolio: Portfolio = {
     github: "https://github.com/ashmijayasinghe",
     linkedin: "https://www.linkedin.com/in/ashmi-jayasinghe-81aa80359",
     resumeUrl: "",
+    contactImage: "/me.webp",
+    web3formsKey: "",
   },
   skills: [
     {
