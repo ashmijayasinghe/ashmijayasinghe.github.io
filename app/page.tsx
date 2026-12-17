@@ -1,4 +1,5 @@
 import About from "@/components/About";
+import Contact, { ContactFooter } from "@/components/Contact";
 import Hero from "@/components/Hero";
 import PortfolioNav from "@/components/PortfolioNav";
 import Projects from "@/components/Projects";
@@ -13,7 +14,9 @@ export default function Home() {
         <About />
         <Skills />
         <Projects />
+        <Contact />
       </main>
+      <ContactFooter />
     </>
   );
 }

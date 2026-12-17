@@ -30,6 +30,7 @@ export type Portfolio = {
     email: string;
     github: string;
     linkedin: string;
+    resumeUrl: string;
   };
   skills: PortfolioSkillGroup[];
   projects: PortfolioProject[];
@@ -60,6 +61,17 @@ export const portfolioLabels = {
   viewProfile: "View Profile",
   viewPortfolio: "View Portfolio",
   projects: "Projects",
+  contact: "Contact",
+  contactHeading: "Let's Connect",
+  contactIntro: "I'm looking for an internship. Feel free to get in touch.",
+  contactEmail: "Email",
+  contactLinkedIn: "LinkedIn",
+  contactGitHub: "GitHub",
+  copyEmail: "Copy email",
+  emailCopied: "Copied!",
+  copyEmailFailed: "Couldn't copy the email. You can select the address above.",
+  viewResume: "View Resume",
+  downloadResume: "Download Resume",
   worksHeading: "My Works",
   worksSubtitle: "Projects I’m working on.",
   previousProject: "Previous project",
@@ -87,6 +99,7 @@ export const portfolio: Portfolio = {
     email: "ashmihimasha1120@gmail.com",
     github: "https://github.com/ashmijayasinghe",
     linkedin: "https://www.linkedin.com/in/ashmi-jayasinghe-81aa80359",
+    resumeUrl: "",
   },
   skills: [
     {
