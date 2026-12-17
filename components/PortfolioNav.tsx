@@ -1,6 +1,6 @@
 import { portfolio, portfolioLabels } from "@/data/portfolio";
 
-const sections = ["about", "skills"] as const;
+const sections = ["about", "skills", "projects"] as const;
 
 export default function PortfolioNav() {
   return (
@@ -20,7 +20,7 @@ export default function PortfolioNav() {
             <li key={section}>
               <a
                 href={`#${section}`}
-                className="inline-flex min-h-11 items-center rounded-sm px-2 text-sm font-semibold hover:text-[#8a6f52] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-[#8a6f52]"
+                className="inline-flex min-h-11 items-center rounded-sm px-1.5 text-sm font-semibold hover:text-[#8a6f52] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-[#8a6f52] sm:px-2"
               >
                 {portfolioLabels[section]}
               </a>

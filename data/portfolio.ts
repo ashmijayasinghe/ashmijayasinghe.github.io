@@ -1,5 +1,6 @@
 export type PortfolioProject = {
   name: string;
+  status: string;
   problem: string;
   tools: string[];
   role: string;
@@ -8,6 +9,7 @@ export type PortfolioProject = {
   repoUrl: string;
   demoUrl: string;
   screenshotFilename: string;
+  screenshotLayout?: "landscape";
 };
 
 export type Portfolio = {
@@ -62,7 +64,18 @@ export const portfolioLabels = {
   lookingFor: "Looking for",
   viewProfile: "View Profile",
   viewPortfolio: "View Portfolio",
-  projectsComingSoon: "Projects coming soon",
+  projects: "Projects",
+  worksHeading: "My Works",
+  worksSubtitle: "Projects I’m working on.",
+  previousProject: "Previous project",
+  nextProject: "Next project",
+  viewProjectDetails: "View project details",
+  closeProjectDetails: "Close project details",
+  projectRole: "My role",
+  projectChallenge: "Key challenge",
+  projectLessons: "What I learned",
+  projectRepo: "View repository",
+  projectDemo: "View demo",
   skillCategories,
 };
 
@@ -79,7 +92,7 @@ export const portfolio: Portfolio = {
   contact: {
     email: "ashmihimasha1120@gmail.com",
     github: "https://github.com/ashmijayasinghe",
-    linkedin: "TODO",
+    linkedin: "https://www.linkedin.com/in/ashmi-jayasinghe-81aa80359",
   },
   skills: {
     languages: ["TypeScript", "JavaScript", "SQL", "HTML", "CSS"],
@@ -90,37 +103,17 @@ export const portfolio: Portfolio = {
   },
   projects: [
     {
-      name: "TODO",
-      problem: "TODO",
-      tools: ["TODO"],
-      role: "TODO",
-      keyChallenge: "TODO",
-      lessonsLearned: "TODO",
-      repoUrl: "TODO",
-      demoUrl: "TODO",
-      screenshotFilename: "TODO",
-    },
-    {
-      name: "TODO",
-      problem: "TODO",
-      tools: ["TODO"],
-      role: "TODO",
-      keyChallenge: "TODO",
-      lessonsLearned: "TODO",
-      repoUrl: "TODO",
-      demoUrl: "TODO",
-      screenshotFilename: "TODO",
-    },
-    {
-      name: "TODO",
-      problem: "TODO",
-      tools: ["TODO"],
-      role: "TODO",
-      keyChallenge: "TODO",
-      lessonsLearned: "TODO",
-      repoUrl: "TODO",
-      demoUrl: "TODO",
-      screenshotFilename: "TODO",
+      name: "EventHub",
+      status: "In progress",
+      problem: "",
+      tools: [],
+      role: "",
+      keyChallenge: "",
+      lessonsLearned: "",
+      repoUrl: "https://github.com/Apex-Zen/EventHub",
+      demoUrl: "",
+      screenshotFilename: "/projects/eventhub.png",
+      screenshotLayout: "landscape",
     },
   ],
   education: {

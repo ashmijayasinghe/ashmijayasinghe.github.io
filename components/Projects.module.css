@@ -1,0 +1,379 @@
+.projects {
+  --cream: #f8f5f1;
+  --tan: #8a6f52;
+  --card-height: clamp(320px, 55svh, 420px);
+  --card-width: calc(var(--card-height) * 2 / 3);
+
+  min-height: calc(100svh - var(--nav-height, 0px));
+  padding-block: clamp(24px, 5svh, 44px);
+  color: #000;
+  background: var(--cream);
+}
+
+.header,
+.track {
+  width: min(calc(100% - 32px), 1100px);
+  margin-inline: auto;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 360px) 1fr;
+  align-items: center;
+  row-gap: 8px;
+  text-align: center;
+}
+
+.heading,
+.subtitle {
+  grid-column: 2;
+}
+
+.heading {
+  grid-row: 1;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.subtitle {
+  grid-row: 2;
+  width: 100%;
+  max-width: 360px;
+  color: #54483d;
+  font-size: 14px;
+}
+
+.step,
+.detailsButton,
+.close {
+  display: grid;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  place-items: center;
+  cursor: pointer;
+}
+
+.step {
+  grid-row: 1;
+  padding-inline: 0.375rem;
+  color: var(--tan);
+}
+
+.step[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.previous {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.next {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.arrow {
+  position: relative;
+  display: block;
+  width: 1.25rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.arrow::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+  content: "";
+}
+
+.step .arrow {
+  width: clamp(1.65rem, 8vw, 6rem);
+}
+
+.previous .arrow {
+  rotate: 180deg;
+}
+
+.track {
+  display: flex;
+  justify-content: safe center;
+  gap: 16px;
+  margin-block-start: clamp(20px, 4svh, 32px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tan) transparent;
+}
+
+.slide {
+  flex: 0 0 auto;
+  width: var(--card-width);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  height: var(--card-height);
+  aspect-ratio: 2 / 3;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 32px;
+  color: #fff;
+  background: linear-gradient(145deg, var(--tan), #000 90%);
+}
+
+.screenshot {
+  object-fit: cover;
+}
+
+.coverTitle {
+  visibility: hidden;
+  padding: 1rem;
+  color: #fff;
+  font-size: clamp(2rem, 7vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  position: absolute;
+  z-index: 2;
+  top: 24px;
+  left: 24px;
+  padding: 0.35rem 0.65rem;
+  border-radius: 1rem;
+  color: #000;
+  background: var(--cream);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.625rem;
+  padding: 24px;
+  background: linear-gradient(150deg, rgb(0 0 0 / 65%), rgb(0 0 0 / 76%));
+}
+
+.summary {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.badge + .overlay .summary {
+  margin-block-start: 2rem;
+}
+
+.summary h3 {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.summary p {
+  display: -webkit-box;
+  margin-top: 0.625rem;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: end;
+  justify-content: end;
+  gap: 0.625rem;
+}
+
+.tags {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.tags li {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid #cdb9a3;
+  border-radius: 1rem;
+  font-size: 12px;
+}
+
+.detailsButton {
+  flex: 0 0 2.75rem;
+  border: 1px solid #cdb9a3;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 2rem), 32rem);
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: clamp(1.5rem, 6vw, 2.5rem);
+  border: 1px solid #cdb9a3;
+  border-radius: 1.5rem;
+  color: #000;
+  background: var(--cream);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+.landscapeDialog {
+  width: min(calc(100% - 2rem), 64rem);
+}
+
+.dialog h3 {
+  padding-inline-end: 2rem;
+  font-size: clamp(1.5rem, 6vw, 2.125rem);
+  font-weight: 700;
+}
+
+.dialogStatus {
+  margin-top: 0.5rem;
+  color: #54483d;
+  font-size: 0.875rem;
+}
+
+.banner {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  margin-block-start: 1.25rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #000;
+}
+
+.bannerImage {
+  object-fit: contain;
+}
+
+.close {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  border-radius: 50%;
+  font-size: 1.65rem;
+}
+
+.details,
+.links {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 1.25rem;
+}
+
+.details dt,
+.links a {
+  font-weight: 700;
+}
+
+.details dd {
+  margin-block-start: 0.25rem;
+}
+
+.links a {
+  text-decoration: underline;
+  text-decoration-color: var(--tan);
+  text-underline-offset: 0.2rem;
+}
+
+.projects :is(button, a):focus-visible {
+  outline: 2px solid var(--tan);
+  outline-offset: 3px;
+}
+
+.projects .detailsButton:focus-visible {
+  outline-color: #fff;
+}
+
+@media (width < 640px) {
+  .projects {
+    --card-width: min(72vw, 260px);
+  }
+
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heading,
+  .subtitle {
+    grid-column: 1;
+  }
+
+  .subtitle {
+    justify-self: center;
+  }
+
+  .step {
+    display: none;
+  }
+
+  .card {
+    height: auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .coverTitle {
+    visibility: visible;
+  }
+
+  .overlay {
+    opacity: 0;
+  }
+
+  .card:is(:hover, :focus-within) .overlay {
+    opacity: 1;
+  }
+
+  .card:is(:hover, :focus-within) .coverTitle {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    scroll-behavior: smooth;
+  }
+
+  .overlay,
+  .screenshot {
+    transition: opacity 180ms ease, scale 240ms ease;
+  }
+
+  .card:is(:hover, :focus-within) .screenshot {
+    scale: 1.045;
+  }
+}
