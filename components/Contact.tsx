@@ -1,6 +1,7 @@
 import { Poppins } from "next/font/google";
 import { portfolio, portfolioLabels } from "@/data/portfolio";
 import CopyEmailButton from "./CopyEmailButton";
+import Reveal from "./Reveal";
 import styles from "./Contact.module.css";
 
 const poppins = Poppins({
@@ -38,18 +39,13 @@ export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className={`${styles.section} ${poppins.className}`}>
       <div className={styles.container}>
-        <h2 id="contact-title" className={styles.heading}>{portfolioLabels.contactHeading}</h2>
-        <p className={styles.intro}>{portfolioLabels.contactIntro}</p>
+        <Reveal as="h2" id="contact-title" className={styles.heading}>{portfolioLabels.contactHeading}</Reveal>
+        <Reveal as="p" className={styles.intro} delay={0.05}>{portfolioLabels.contactIntro}</Reveal>
 
         <ul className={styles.cards}>
-          {contactLinks.map(({ label, href, detail, external, icon }) => (
-            <li key={label}>
-              <a
-                className={styles.card}
-                href={href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noopener noreferrer" : undefined}
-              >
+          {contactLinks.map(({ label, href, detail, external, icon }, index) => {
+            const cardLabel = (
+              <>
                 <svg
                   className={styles.icon}
                   viewBox="0 0 24 24"
@@ -63,30 +59,51 @@ export default function Contact() {
                   <path d={icon} />
                 </svg>
                 <span className={styles.label}>{label}</span>
-                {detail && <span className={styles.detail}>{detail}</span>}
-              </a>
-            </li>
-          ))}
+              </>
+            );
+
+            return (
+              <Reveal as="li" key={label} delay={index * 0.07} lift>
+                {detail ? (
+                  <div className={styles.card}>
+                    {cardLabel}
+                    <div className={styles.addressRow}>
+                      <a className={`${styles.detail} ${styles.emailLink}`} href={href} aria-label={`${label}: ${detail}`}>
+                        {detail}
+                      </a>
+                      <CopyEmailButton
+                        email={email}
+                        label={portfolioLabels.copyEmail}
+                        copiedLabel={portfolioLabels.emailCopied}
+                        failureLabel={portfolioLabels.copyEmailFailed}
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <a
+                    className={styles.card}
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                  >
+                    {cardLabel}
+                  </a>
+                )}
+              </Reveal>
+            );
+          })}
         </ul>
 
-        <div className={styles.actions}>
-          <CopyEmailButton
-            email={email}
-            label={portfolioLabels.copyEmail}
-            copiedLabel={portfolioLabels.emailCopied}
-            failureLabel={portfolioLabels.copyEmailFailed}
-          />
-          {resume && resume !== "TODO" && (
-            <>
+        {resume && resume !== "TODO" && (
+          <div className={styles.actions}>
               <a className={styles.button} href={resume} target="_blank" rel="noopener noreferrer">
                 {portfolioLabels.viewResume}
               </a>
               <a className={styles.button} href={resume} download>
                 {portfolioLabels.downloadResume}
               </a>
-            </>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );

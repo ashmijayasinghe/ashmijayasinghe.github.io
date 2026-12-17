@@ -1,5 +1,17 @@
+"use client";
+
 import { Poppins } from "next/font/google";
+import { motion, useReducedMotion } from "motion/react";
+import type { IconType } from "react-icons";
+import { FaJava } from "react-icons/fa";
+import {
+  LuBookOpenText, LuChartNoAxesCombined, LuClipboardList, LuCode, LuDatabase,
+  LuFileText, LuLightbulb, LuListChecks, LuMessagesSquare, LuNetwork,
+  LuPresentation, LuUsers, LuWorkflow,
+} from "react-icons/lu";
+import { SiCplusplus, SiCss, SiHtml5, SiJira, SiNextdotjs, SiPython, SiReact, SiTailwindcss } from "react-icons/si";
 import { portfolio, portfolioLabels, type PortfolioSkillGroup } from "@/data/portfolio";
+import Reveal from "./Reveal";
 import styles from "./Skills.module.css";
 
 const poppins = Poppins({
@@ -18,7 +30,35 @@ const iconPaths: Record<PortfolioSkillGroup["id"], string> = {
   learning: "M12 6c-3-3-7-3-9-2v14c3-1 6 0 9 2 3-2 6-3 9-2V4c-2-1-6-1-9 2zm0 0v14M6 8l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1",
 };
 
+const skillIcons: Partial<Record<string, IconType>> = {
+  "Requirements Gathering": LuClipboardList,
+  "Requirements Documentation": LuFileText,
+  "User Stories": LuBookOpenText,
+  "UML Diagrams": LuNetwork,
+  "Use Case Diagrams": LuWorkflow,
+  "ER Diagrams": LuDatabase,
+  Java: FaJava,
+  "C++": SiCplusplus,
+  Python: SiPython,
+  HTML: SiHtml5,
+  CSS: SiCss,
+  "HTML & CSS": SiHtml5,
+  "Next.js": SiNextdotjs,
+  React: SiReact,
+  "Tailwind CSS": SiTailwindcss,
+  Communication: LuMessagesSquare,
+  Presentation: LuPresentation,
+  Teamwork: LuUsers,
+  "Problem-Solving": LuLightbulb,
+  "SQL & Database Management": LuDatabase,
+  "Agile & Scrum": LuListChecks,
+  Jira: SiJira,
+  "Power BI": LuChartNoAxesCombined,
+};
+
 export default function Skills() {
+  const reducedMotion = useReducedMotion();
+
   return (
     <section
       id="skills"
@@ -38,11 +78,11 @@ export default function Skills() {
       </svg>
 
       <div className={styles.container}>
-        <h2 id="skills-title" className={styles.heading}>{portfolioLabels.skillsHeading}</h2>
+        <Reveal as="h2" id="skills-title" className={styles.heading}>{portfolioLabels.skillsHeading}</Reveal>
 
         <ul className={styles.grid}>
-          {portfolio.skills.map(({ id, title, description, tags }) => (
-            <li key={id} className={styles.card}>
+          {portfolio.skills.map(({ id, title, description, tags }, index) => (
+            <Reveal as="li" key={id} className={styles.card} delay={(index % 3) * 0.065} lift>
               <svg
                 className={styles.icon}
                 viewBox="0 0 24 24"
@@ -58,18 +98,27 @@ export default function Skills() {
               <h3>{title}</h3>
               <p>{description}</p>
               <ul className={styles.tags}>
-                {tags.map((tag) => (
-                  typeof tag === "string" ? (
-                    <li key={tag}>{tag}</li>
-                  ) : (
-                    <li key={tag.name} className={styles.learningTag}>
-                      {tag.name}{" "}
-                      <span className={styles.learningLabel}>{portfolioLabels.skillLearning}</span>
-                    </li>
-                  )
-                ))}
+                {tags.map((tag) => {
+                  const name = typeof tag === "string" ? tag : tag.name;
+                  const learning = typeof tag !== "string" && tag.learning;
+                  const Icon = skillIcons[name] ?? LuCode;
+
+                  return (
+                    <motion.li
+                      key={name}
+                      className={learning ? styles.learningTag : undefined}
+                      whileHover={reducedMotion ? undefined : "hover"}
+                    >
+                      <motion.span className={styles.tagIcon} variants={{ hover: { scale: 1.15 } }}>
+                        <Icon aria-hidden="true" focusable="false" />
+                      </motion.span>
+                      <span>{name}</span>
+                      {learning && <span className={styles.learningLabel}> {portfolioLabels.skillLearning}</span>}
+                    </motion.li>
+                  );
+                })}
               </ul>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>

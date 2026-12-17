@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Poppins } from "next/font/google";
 import { useEffect, useId, useRef, useState } from "react";
 import { portfolio, portfolioLabels, type PortfolioProject } from "@/data/portfolio";
+import Reveal from "./Reveal";
 import styles from "./Projects.module.css";
 
 const poppins = Poppins({
@@ -27,7 +28,7 @@ function getScrollEdges(list: HTMLUListElement) {
   };
 }
 
-function ProjectCard({ project }: { project: PortfolioProject }) {
+function ProjectCard({ project, delay }: { project: PortfolioProject; delay: number }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const titleId = useId();
@@ -56,7 +57,7 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
   ].filter(({ href }) => hasContent(href));
 
   return (
-    <li className={styles.slide}>
+    <Reveal as="li" className={styles.slide} delay={delay} lift>
       <article className={styles.card}>
         {hasScreenshot ? (
           <Image
@@ -144,7 +145,7 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
           </ul>
         )}
       </dialog>
-    </li>
+    </Reveal>
   );
 }
 
@@ -189,8 +190,8 @@ export default function Projects() {
             <span className={styles.arrow} aria-hidden="true" />
           </button>
         )}
-        <h2 id="projects-title" className={styles.heading}>{labels.worksHeading}</h2>
-        <p className={styles.subtitle}>{labels.worksSubtitle}</p>
+        <Reveal as="h2" id="projects-title" className={styles.heading}>{labels.worksHeading}</Reveal>
+        <Reveal as="p" className={styles.subtitle} delay={0.05}>{labels.worksSubtitle}</Reveal>
         {multiple && (
           <button
             type="button"
@@ -211,7 +212,9 @@ export default function Projects() {
         className={styles.track}
         onScroll={(event) => setEdges(getScrollEdges(event.currentTarget))}
       >
-        {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
+        {projects.map((project, index) => (
+          <ProjectCard key={project.name} project={project} delay={(index % 3) * 0.07} />
+        ))}
       </ul>
     </section>
   );

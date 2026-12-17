@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import { Poppins } from "next/font/google";
+import { motion, useReducedMotion } from "motion/react";
 import { portfolio } from "@/data/portfolio";
 import styles from "./Hero.module.css";
 
@@ -8,6 +11,10 @@ const poppins = Poppins({
   weight: "800",
   display: "swap",
 });
+
+const MotionImage = motion.create(Image);
+const letterStagger = 0.065;
+const letterDuration = 0.46;
 
 // Positions and type sizes use the reference image's 512 by 302 canvas.
 const referenceWidth = 512;
@@ -26,6 +33,13 @@ const letterPositions = [
 
 export default function Hero() {
   const { heroTitle, name, year } = portfolio;
+  const reducedMotion = useReducedMotion();
+  const portraitDelay = (heroTitle.length - 1) * letterStagger + letterDuration;
+  const fadeUp = {
+    initial: reducedMotion ? false as const : { opacity: 0, y: 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: reducedMotion ? 0 : 0.45, delay: reducedMotion ? 0 : portraitDelay, ease: "easeOut" as const },
+  };
 
   return (
     <section
@@ -51,18 +65,33 @@ export default function Hero() {
                       rotate: `${position.rotation}deg`,
                     }}
                   >
-                    {position.lowercase ? letter.toLowerCase() : letter.toUpperCase()}
+                    <motion.span
+                      className="block"
+                      data-motion-entry=""
+                      initial={reducedMotion ? false : { opacity: 0, y: -30 }}
+                      animate={reducedMotion ? { opacity: 1, y: 0 } : { opacity: [0, 1, 1], y: [-30, 4, 0] }}
+                      transition={reducedMotion ? { duration: 0 } : {
+                        duration: letterDuration,
+                        delay: index * letterStagger,
+                        times: [0, 0.75, 1],
+                        ease: "easeOut",
+                      }}
+                    >
+                      {position.lowercase ? letter.toLowerCase() : letter.toUpperCase()}
+                    </motion.span>
                   </span>
                 );
               })}
             </span>
           </h1>
           <p className={styles.year}>{year}</p>
-          <p className={styles.name}>{name}</p>
+          <motion.p className={styles.name} data-motion-entry="" {...fadeUp}>{name}</motion.p>
         </div>
 
-        <Image
+        <MotionImage
           className={styles.portrait}
+          data-motion-entry=""
+          {...fadeUp}
           src="/me.png"
           alt={name}
           width={864}

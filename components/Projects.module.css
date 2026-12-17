@@ -109,6 +109,7 @@
   justify-content: safe center;
   gap: 16px;
   margin-block-start: clamp(20px, 4svh, 32px);
+  padding-block-start: 4px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;

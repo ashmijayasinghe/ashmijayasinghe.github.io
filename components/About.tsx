@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Poppins } from "next/font/google";
 import { portfolio, portfolioLabels } from "@/data/portfolio";
+import Reveal from "./Reveal";
 import styles from "./About.module.css";
 
 const poppins = Poppins({
@@ -36,7 +37,7 @@ export default function About() {
   return (
     <section id="about" aria-labelledby="about-title" className={`${styles.about} ${poppins.className}`}>
       <div className={styles.layout}>
-        <div className={styles.copy}>
+        <Reveal className={styles.copy}>
           <h2 id="about-title" className={styles.title}>{labels.aboutHeading}</h2>
           {firstSentence && isKnown(firstSentence) && <p className={styles.lead}>{firstSentence}</p>}
           {body && <p className={styles.body}>{body}</p>}
@@ -69,16 +70,17 @@ export default function About() {
               <span aria-hidden="true">&#8594;</span>
             </a>
           </div>
-        </div>
+        </Reveal>
 
-        <Image
-          className={styles.portrait}
-          src="/me.webp"
-          alt={isKnown(name) ? name : ""}
-          width={864}
-          height={1152}
-          sizes="(min-width: 52rem) 45vw, 90vw"
-        />
+        <Reveal className={styles.portrait} delay={0.09}>
+          <Image
+            src="/me.webp"
+            alt={isKnown(name) ? name : ""}
+            width={864}
+            height={1152}
+            sizes="(min-width: 52rem) 45vw, 90vw"
+          />
+        </Reveal>
       </div>
     </section>
   );
