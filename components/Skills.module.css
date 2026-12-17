@@ -1,0 +1,133 @@
+.section {
+  --tan: #8a6f52;
+  --cream: #f8f5f1;
+
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  color: #000;
+  background: var(--cream);
+}
+
+.waves {
+  position: absolute;
+  z-index: -1;
+  inset: 20% 0 auto;
+  width: 100%;
+  height: 72%;
+  color: var(--tan);
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.waves path {
+  vector-effect: non-scaling-stroke;
+}
+
+.container {
+  width: min(calc(100% - 2rem), 1100px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.heading {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 1rem;
+  margin-block-start: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: clamp(1.2rem, 3vw, 1.65rem);
+  border: 1px solid #eee6de;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 0.35rem 1rem rgb(74 51 31 / 6%);
+}
+
+.icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  color: var(--tan);
+}
+
+.card h3 {
+  font-size: 1.075rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.card p {
+  max-width: 32ch;
+  color: #54483d;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-block-start: auto;
+  padding-block-start: 0.45rem;
+}
+
+.tags li {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid #e8dbce;
+  border-radius: 1rem;
+  background: var(--cream);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.tags .learningTag {
+  border-color: var(--tan);
+  border-style: dashed;
+}
+
+.learningLabel {
+  color: #54483d;
+  font-size: 0.625rem;
+}
+
+@media (min-width: 40rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: translate 180ms ease, box-shadow 180ms ease;
+  }
+
+  .card:hover {
+    translate: 0 -4px;
+    box-shadow: 0 0.65rem 1.5rem rgb(74 51 31 / 10%);
+  }
+}

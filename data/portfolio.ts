@@ -12,6 +12,13 @@ export type PortfolioProject = {
   screenshotLayout?: "landscape";
 };
 
+export type PortfolioSkillGroup = {
+  id: "analysis" | "modelling" | "programming" | "web" | "soft-skills" | "learning";
+  title: string;
+  description: string;
+  tags: (string | { name: string; learning: true })[];
+};
+
 export type Portfolio = {
   heroTitle: string;
   name: string;
@@ -24,13 +31,7 @@ export type Portfolio = {
     github: string;
     linkedin: string;
   };
-  skills: {
-    languages: string[];
-    frameworksAndLibraries: string[];
-    databases: string[];
-    cloudDevOpsAndVersionControl: string[];
-    networkingAndSecurity: string[];
-  };
+  skills: PortfolioSkillGroup[];
   projects: PortfolioProject[];
   education: {
     program: string;
@@ -46,20 +47,14 @@ export type Portfolio = {
   };
 };
 
-const skillCategories: Record<keyof Portfolio["skills"], string> = {
-  languages: "Languages",
-  frameworksAndLibraries: "Frameworks & Libraries",
-  databases: "Databases",
-  cloudDevOpsAndVersionControl: "Cloud/DevOps & Version Control",
-  networkingAndSecurity: "Networking & Security",
-};
-
 export const portfolioLabels = {
   navigation: "Portfolio navigation",
   about: "About",
   aboutHeading: "About Me",
   education: "Education",
   skills: "Skills",
+  skillsHeading: "My Skills",
+  skillLearning: "Learning",
   focus: "Focus",
   lookingFor: "Looking for",
   viewProfile: "View Profile",
@@ -76,7 +71,6 @@ export const portfolioLabels = {
   projectLessons: "What I learned",
   projectRepo: "View repository",
   projectDemo: "View demo",
-  skillCategories,
 };
 
 export const portfolio: Portfolio = {
@@ -94,13 +88,49 @@ export const portfolio: Portfolio = {
     github: "https://github.com/ashmijayasinghe",
     linkedin: "https://www.linkedin.com/in/ashmi-jayasinghe-81aa80359",
   },
-  skills: {
-    languages: ["TypeScript", "JavaScript", "SQL", "HTML", "CSS"],
-    frameworksAndLibraries: ["React.js", "Next.js"],
-    databases: ["Microsoft SQL Server (MSSQL)"],
-    cloudDevOpsAndVersionControl: ["Git", "GitHub"],
-    networkingAndSecurity: ["TODO"],
-  },
+  skills: [
+    {
+      id: "analysis",
+      title: "Business Analysis",
+      description: "Gathering and documenting requirements and writing user stories.",
+      tags: ["Requirements Gathering", "Requirements Documentation", "User Stories"],
+    },
+    {
+      id: "modelling",
+      title: "System Analysis & Modelling",
+      description: "Using diagrams to show how systems work and how their data fits together.",
+      tags: ["UML Diagrams", "Use Case Diagrams", "ER Diagrams"],
+    },
+    {
+      id: "programming",
+      title: "Programming Languages",
+      description: "Writing programs in Java and C++.",
+      tags: ["Java", "C++"],
+    },
+    {
+      id: "web",
+      title: "Web Development & UI/UX",
+      description: "Building web interfaces and learning tools for modern web development.",
+      tags: [
+        "HTML & CSS",
+        { name: "Next.js", learning: true },
+        { name: "React", learning: true },
+        { name: "Tailwind CSS", learning: true },
+      ],
+    },
+    {
+      id: "soft-skills",
+      title: "Soft Skills",
+      description: "Sharing ideas, presenting work, and solving problems with a team.",
+      tags: ["Communication", "Presentation", "Teamwork", "Problem-Solving"],
+    },
+    {
+      id: "learning",
+      title: "Currently Learning",
+      description: "Learning databases, Agile workflows, reporting, and web development tools.",
+      tags: ["SQL & Database Management", "Agile & Scrum", "Jira", "Power BI", "Next.js", "Tailwind CSS"],
+    },
+  ],
   projects: [
     {
       name: "EventHub",
