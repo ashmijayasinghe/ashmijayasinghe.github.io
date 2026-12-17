@@ -27,6 +27,15 @@ export type PortfolioCertification = {
   image?: string;
 };
 
+export type PortfolioEducation = {
+  institution: string;
+  qualification: string;
+  period: string;
+  status?: string;
+  subjectsLabel: string;
+  subjects: { name: string; grade?: string }[];
+};
+
 export type Portfolio = {
   heroTitle: string;
   name: string;
@@ -44,11 +53,7 @@ export type Portfolio = {
   };
   skills: PortfolioSkillGroup[];
   projects: PortfolioProject[];
-  education: {
-    program: string;
-    institution: string;
-    coursework: string[];
-  };
+  education: PortfolioEducation[];
   certifications: PortfolioCertification[];
   experience: {
     internships: string[];
@@ -63,6 +68,7 @@ export const portfolioLabels = {
   about: "About",
   aboutHeading: "About Me",
   education: "Education",
+  educationHeading: "Education Journey",
   skills: "Skills",
   skillsHeading: "My Skills",
   skillLearning: "Learning",
@@ -182,11 +188,34 @@ export const portfolio: Portfolio = {
       screenshotLayout: "landscape",
     },
   ],
-  education: {
-    program: "Information Technology and Management",
-    institution: "University of Moratuwa",
-    coursework: ["TODO"],
-  },
+  education: [
+    {
+      institution: "University of Moratuwa",
+      qualification: "BSc (Hons) in Information Technology and Management",
+      period: "Present",
+      status: "Second-year undergraduate",
+      subjectsLabel: "Relevant modules",
+      subjects: [
+        { name: "Object Oriented Analysis and Design" },
+        { name: "Software Engineering" },
+        { name: "Fundamentals of Databases" },
+        { name: "Principles of Management" },
+        { name: "Business Foundation" },
+        { name: "Elements of Probability and Statistics" },
+      ],
+    },
+    {
+      institution: "Mahinda Rajapaksha College, Homagama",
+      qualification: "G.C.E. Advanced Level, Commerce Stream",
+      period: "2023",
+      subjectsLabel: "Subjects",
+      subjects: [
+        { name: "Economics", grade: "A" },
+        { name: "ICT", grade: "A" },
+        { name: "Accounting", grade: "A" },
+      ],
+    },
+  ],
   certifications: [
     {
       name: "Web Design for Beginners",

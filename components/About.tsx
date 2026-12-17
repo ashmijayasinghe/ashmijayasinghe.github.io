@@ -19,6 +19,7 @@ function isKnown(value: string) {
 
 export default function About() {
   const { about, contact, education, focus, lookingFor, name } = portfolio;
+  const latestEducation = education[0];
   const labels = portfolioLabels;
   const [firstSentence, ...remainingSentences] = Array.from(
     sentenceSegmenter.segment(about),
@@ -28,7 +29,9 @@ export default function About() {
   const facts = [
     {
       label: labels.education,
-      value: [education.program, education.institution].filter(isKnown).join(", "),
+      value: latestEducation
+        ? [latestEducation.qualification, latestEducation.institution].filter(isKnown).join(", ")
+        : "",
     },
     { label: labels.focus, value: focus.filter(isKnown).join(" / ") },
     { label: labels.lookingFor, value: lookingFor },

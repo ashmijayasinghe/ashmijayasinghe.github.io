@@ -1,6 +1,7 @@
 import About from "@/components/About";
 import Certifications from "@/components/Certifications";
 import Contact, { ContactFooter } from "@/components/Contact";
+import Education from "@/components/Education";
 import Hero from "@/components/Hero";
 import PortfolioNav from "@/components/PortfolioNav";
 import Projects from "@/components/Projects";
@@ -15,6 +16,7 @@ export default function Home() {
         <About />
         <Skills />
         <Projects />
+        <Education />
         <Certifications />
         <Contact />
       </main>
