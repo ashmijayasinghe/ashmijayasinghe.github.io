@@ -22,9 +22,11 @@ function hasContent(value: string) {
 }
 
 function getScrollEdges(list: HTMLUListElement) {
+  const maxScroll = list.scrollWidth - list.clientWidth;
   return {
+    overflows: maxScroll > 1,
     start: list.scrollLeft < 2,
-    end: list.scrollWidth - list.clientWidth - list.scrollLeft < 2,
+    end: maxScroll - list.scrollLeft < 2,
   };
 }
 
@@ -75,6 +77,15 @@ function ProjectCard({ project, delay }: { project: PortfolioProject; delay: num
         {status}
 
         <div className={styles.overlay}>
+          {hasRepository && project.linkCardToRepo && (
+            <a
+              className={styles.cardLink}
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${labels.projectRepo}: ${project.name}`}
+            />
+          )}
           <div className={styles.summary}>
             <h3>{project.name}</h3>
             {hasContent(project.problem) && <p>{project.problem}</p>}
@@ -153,7 +164,7 @@ export default function Projects() {
   const track = useRef<HTMLUListElement>(null);
   const projects = portfolio.projects.filter(({ name }) => hasContent(name));
   const multiple = projects.length > 1;
-  const [edges, setEdges] = useState({ start: true, end: false });
+  const [edges, setEdges] = useState({ overflows: false, start: true, end: false });
 
   useEffect(() => {
     const list = track.current;
@@ -178,7 +189,7 @@ export default function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title" className={`${styles.projects} ${poppins.className}`}>
       <div className={styles.header}>
-        {multiple && (
+        {edges.overflows && (
           <button
             type="button"
             className={`${styles.step} ${styles.previous}`}
@@ -192,7 +203,7 @@ export default function Projects() {
         )}
         <Reveal as="h2" id="projects-title" className={styles.heading}>{labels.worksHeading}</Reveal>
         <Reveal as="p" className={styles.subtitle} delay={0.05}>{labels.worksSubtitle}</Reveal>
-        {multiple && (
+        {edges.overflows && (
           <button
             type="button"
             className={`${styles.step} ${styles.next}`}

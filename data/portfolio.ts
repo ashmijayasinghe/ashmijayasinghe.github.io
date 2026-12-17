@@ -7,6 +7,7 @@ export type PortfolioProject = {
   keyChallenge: string;
   lessonsLearned: string;
   repoUrl: string;
+  linkCardToRepo?: boolean;
   demoUrl: string;
   screenshotFilename: string;
   screenshotLayout?: "landscape";
@@ -185,6 +186,20 @@ export const portfolio: Portfolio = {
       repoUrl: "https://github.com/Apex-Zen/EventHub",
       demoUrl: "",
       screenshotFilename: "/projects/eventhub.png",
+      screenshotLayout: "landscape",
+    },
+    {
+      name: "Off the Pages",
+      status: "Completed",
+      problem: "A blog app where users register, publish stories, read community posts and manage their own posts.",
+      tools: ["PHP", "MySQL", "HTML", "CSS"],
+      role: "Designed and developed it",
+      keyChallenge: "",
+      lessonsLearned: "",
+      repoUrl: "https://github.com/ashmijayasinghe/Blog_application",
+      linkCardToRepo: true,
+      demoUrl: "",
+      screenshotFilename: "/projects/off-the-pages.png",
       screenshotLayout: "landscape",
     },
   ],
