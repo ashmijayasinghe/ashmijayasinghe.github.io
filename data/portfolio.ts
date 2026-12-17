@@ -19,6 +19,14 @@ export type PortfolioSkillGroup = {
   tags: (string | { name: string; learning: true })[];
 };
 
+export type PortfolioCertification = {
+  name: string;
+  issuer?: string;
+  date?: string;
+  link?: string;
+  image?: string;
+};
+
 export type Portfolio = {
   heroTitle: string;
   name: string;
@@ -41,7 +49,7 @@ export type Portfolio = {
     institution: string;
     coursework: string[];
   };
-  certifications: string[];
+  certifications: PortfolioCertification[];
   experience: {
     internships: string[];
     freelance: string[];
@@ -63,6 +71,10 @@ export const portfolioLabels = {
   viewProfile: "View Profile",
   viewPortfolio: "View Portfolio",
   projects: "Projects",
+  certifications: "Certifications",
+  viewCertificate: "View certificate",
+  enlargeCertificate: "Enlarge certificate",
+  closeCertificate: "Close certificate preview",
   contact: "Contact",
   contactHeading: "Get in touch",
   contactIntro: "I'm looking for an internship. Send me a message and I'll get back to you.",
@@ -175,7 +187,19 @@ export const portfolio: Portfolio = {
     institution: "University of Moratuwa",
     coursework: ["TODO"],
   },
-  certifications: ["TODO"],
+  certifications: [
+    {
+      name: "Web Design for Beginners",
+      issuer: "Centre for Open & Distance Learning, University of Moratuwa",
+      image: "/certificates/web-design-for-beginners.jpg",
+    },
+    {
+      name: "Business Analysis Basics",
+      issuer: "Simplilearn SkillUp",
+      date: "31 January 2026",
+      image: "/certificates/business-analysis-basics.jpg",
+    },
+  ],
   experience: {
     internships: ["TODO"],
     freelance: ["TODO"],
@@ -183,3 +207,8 @@ export const portfolio: Portfolio = {
     openSource: ["TODO"],
   },
 };
+
+export const visibleCertifications = portfolio.certifications.filter(({ name }) => {
+  const title = name.trim();
+  return title !== "" && title !== "TODO";
+});
