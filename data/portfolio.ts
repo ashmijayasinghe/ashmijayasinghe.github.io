@@ -37,6 +37,16 @@ export type PortfolioEducation = {
   subjects: { name: string; grade?: string }[];
 };
 
+export type PortfolioLeadership = {
+  role: string;
+  organization?: string;
+  period?: string;
+  description?: string;
+  skills?: string[];
+  photo?: string;
+  photoAlt?: string;
+};
+
 export type Portfolio = {
   heroTitle: string;
   name: string;
@@ -55,6 +65,7 @@ export type Portfolio = {
   skills: PortfolioSkillGroup[];
   projects: PortfolioProject[];
   education: PortfolioEducation[];
+  leadership: PortfolioLeadership[];
   certifications: PortfolioCertification[];
   experience: {
     internships: string[];
@@ -70,6 +81,8 @@ export const portfolioLabels = {
   aboutHeading: "About Me",
   education: "Education",
   educationHeading: "Education Journey",
+  leadership: "Leadership",
+  leadershipHeading: "Leadership & Volunteering",
   skills: "Skills",
   skillsHeading: "My Skills",
   skillLearning: "Learning",
@@ -231,6 +244,32 @@ export const portfolio: Portfolio = {
       ],
     },
   ],
+  leadership: [
+    {
+      role: "Devthon 3.0 Participant",
+      organization: "Leo Club of University of Moratuwa",
+      description: "Took part in Devthon 3.0, a web development competition.",
+      photo: "/leadership/devthon.jpg",
+      photoAlt: "Group photo at the Devthon 3.0 final day",
+    },
+    {
+      role: "Industry Reconnaissance Session Participant",
+      organization: "One Billion Tech",
+      description: "Joined an industry reconnaissance session with One Billion Tech.",
+      photo: "/leadership/one-billion-tech.jpg",
+      photoAlt: "Attendees at the One Billion Tech session",
+    },
+    {
+      role: "Finance Committee Member",
+      organization: "FestX 6.0",
+      description: "Served on the finance committee for FestX 6.0.",
+    },
+    {
+      role: "Organizing Committee Member",
+      organization: "Impact Ignite International Good Hackathon Series",
+      description: "Helped organize Impact Ignite as part of the event committee.",
+    },
+  ],
   certifications: [
     {
       name: "Web Design for Beginners",
@@ -254,5 +293,10 @@ export const portfolio: Portfolio = {
 
 export const visibleCertifications = portfolio.certifications.filter(({ name }) => {
   const title = name.trim();
+  return title !== "" && title !== "TODO";
+});
+
+export const visibleLeadership = portfolio.leadership.filter(({ role }) => {
+  const title = role.trim();
   return title !== "" && title !== "TODO";
 });

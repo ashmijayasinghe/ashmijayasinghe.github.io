@@ -2,11 +2,12 @@
 
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { portfolio, portfolioLabels, visibleCertifications } from "@/data/portfolio";
+import { portfolio, portfolioLabels, visibleCertifications, visibleLeadership } from "@/data/portfolio";
 
 const hasCertifications = visibleCertifications.length > 0;
-const sections = (["about", "skills", "projects", "education", "certifications", "contact"] as const)
-  .filter((section) => section !== "certifications" || hasCertifications);
+const sections = (["about", "skills", "projects", "education", "leadership", "certifications", "contact"] as const)
+  .filter((section) => section !== "certifications" || hasCertifications)
+  .filter((section) => section !== "leadership" || visibleLeadership.length > 0);
 const compactNav = sections.length > 4;
 
 export default function PortfolioNav() {
