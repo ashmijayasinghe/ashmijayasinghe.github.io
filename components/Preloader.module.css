@@ -1,0 +1,77 @@
+.screen {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding-inline: 1rem;
+  color: #fff;
+  background: #000;
+  touch-action: none;
+}
+
+:global(html[data-portfolio-opening]) .screen {
+  display: grid;
+}
+
+.screen::after {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: min(8vh, 5rem);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: #000;
+  content: "";
+}
+
+.messages {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  font-size: clamp(2rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.greeting,
+.name {
+  grid-area: 1 / 1;
+}
+
+.greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  opacity: 0;
+  animation: greeting 200ms steps(1, end) var(--greeting-delay);
+}
+
+.greeting::before {
+  width: 0.115em;
+  height: 0.115em;
+  flex: none;
+  border-radius: 50%;
+  background: #cdb9a3;
+  content: "";
+}
+
+.name {
+  font-size: clamp(1.8rem, 6vw, 4.5rem);
+  animation: nameIn 220ms ease-out 1200ms both;
+}
+
+@keyframes greeting {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes nameIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-portfolio-opening]) .screen {
+    display: none;
+  }
+}
