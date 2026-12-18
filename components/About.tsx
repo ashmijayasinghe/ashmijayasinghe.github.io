@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Poppins } from "next/font/google";
 import { portfolio, portfolioLabels } from "@/data/portfolio";
 import Reveal from "./Reveal";
+import TextReveal from "./TextReveal";
 import styles from "./About.module.css";
 
 const poppins = Poppins({
@@ -41,8 +42,8 @@ export default function About() {
     <section id="about" aria-labelledby="about-title" className={`${styles.about} ${poppins.className}`}>
       <div className={styles.layout}>
         <Reveal className={styles.copy}>
-          <h2 id="about-title" className={styles.title}>{labels.aboutHeading}</h2>
-          {firstSentence && isKnown(firstSentence) && <p className={styles.lead}>{firstSentence}</p>}
+          <TextReveal as="h2" id="about-title" className={styles.title}>{labels.aboutHeading}</TextReveal>
+          {firstSentence && isKnown(firstSentence) && <TextReveal as="p" className={styles.lead}>{firstSentence}</TextReveal>}
           {body && <p className={styles.body}>{body}</p>}
 
           {facts.length > 0 && (
@@ -60,6 +61,7 @@ export default function About() {
             {isKnown(contact.github) && (
               <a
                 className={`${styles.button} ${styles.primary}`}
+                data-magnetic
                 href={contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -68,7 +70,7 @@ export default function About() {
                 <span aria-hidden="true">&#8599;</span>
               </a>
             )}
-            <a className={`${styles.button} ${styles.secondary}`} href="#projects">
+            <a className={`${styles.button} ${styles.secondary}`} href="#projects" data-magnetic>
               {labels.viewPortfolio}
               <span aria-hidden="true">&#8594;</span>
             </a>

@@ -3,6 +3,7 @@ import { LuAward } from "react-icons/lu";
 import { portfolioLabels, visibleCertifications } from "@/data/portfolio";
 import CertificateImage from "./CertificateImage";
 import Reveal from "./Reveal";
+import TextReveal from "./TextReveal";
 import styles from "./Certifications.module.css";
 
 const poppins = Poppins({
@@ -27,9 +28,9 @@ export default function Certifications() {
       className={`${styles.section} ${poppins.className}`}
     >
       <div className={styles.container}>
-        <Reveal as="h2" id="certifications-title" className={styles.heading}>
+        <TextReveal as="h2" id="certifications-title" className={styles.heading}>
           {portfolioLabels.certifications}
-        </Reveal>
+        </TextReveal>
 
         <ul className={styles.grid}>
           {visibleCertifications.map((certificate, index) => {
@@ -40,7 +41,7 @@ export default function Certifications() {
             const image = known(certificate.image);
 
             return (
-              <Reveal as="li" key={`${name}-${issuer}-${date}`} className={styles.card} delay={(index % 3) * 0.065} lift>
+              <Reveal as="li" key={`${name}-${issuer}-${date}`} className={styles.card} delay={(index % 3) * 0.065} lift tilt>
                 {image ? (
                   <CertificateImage src={image} name={name} />
                 ) : (

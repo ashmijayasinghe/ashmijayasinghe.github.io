@@ -1,0 +1,58 @@
+.cursor {
+  position: fixed;
+  z-index: 20;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+
+.cursor[data-pointer-indicator="hidden"],
+:global(html[data-portfolio-opening]) .cursor,
+:global(html:has(dialog[open], [data-page-transition])) .cursor {
+  visibility: hidden;
+}
+
+.circle {
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  display: grid;
+  width: 80px;
+  height: 80px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.text {
+  position: relative;
+}
+
+.source {
+  display: block;
+}
+
+.pending {
+  opacity: 0;
+}
+
+.line {
+  position: absolute;
+  inset-inline: 0;
+  display: block;
+  height: 1lh;
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.lineText {
+  display: block;
+}
+
+@media not all and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .line {
+    display: none;
+  }
+}

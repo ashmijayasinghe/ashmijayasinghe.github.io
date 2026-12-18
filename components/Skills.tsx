@@ -12,6 +12,7 @@ import {
 import { SiCplusplus, SiCss, SiHtml5, SiJira, SiNextdotjs, SiPython, SiReact, SiTailwindcss } from "react-icons/si";
 import { portfolio, portfolioLabels, type PortfolioSkillGroup } from "@/data/portfolio";
 import Reveal from "./Reveal";
+import TextReveal from "./TextReveal";
 import styles from "./Skills.module.css";
 
 const poppins = Poppins({
@@ -78,7 +79,7 @@ export default function Skills() {
       </svg>
 
       <div className={styles.container}>
-        <Reveal as="h2" id="skills-title" className={styles.heading}>{portfolioLabels.skillsHeading}</Reveal>
+        <TextReveal as="h2" id="skills-title" className={styles.heading}>{portfolioLabels.skillsHeading}</TextReveal>
 
         <ul className={styles.grid}>
           {portfolio.skills.map(({ id, title, description, tags }, index) => (

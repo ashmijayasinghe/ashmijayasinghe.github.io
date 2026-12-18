@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import { LuUsers } from "react-icons/lu";
 import { portfolioLabels, visibleLeadership } from "@/data/portfolio";
 import Reveal from "./Reveal";
+import TextReveal from "./TextReveal";
 import styles from "./Leadership.module.css";
 
 const poppins = Poppins({
@@ -27,9 +28,9 @@ export default function Leadership() {
       className={`${styles.section} ${poppins.className}`}
     >
       <div className={styles.container}>
-        <Reveal as="h2" id="leadership-title" className={styles.heading}>
+        <TextReveal as="h2" id="leadership-title" className={styles.heading}>
           {portfolioLabels.leadershipHeading}
-        </Reveal>
+        </TextReveal>
 
         <ul className={styles.cards}>
           {visibleLeadership.map((entry, index) => {

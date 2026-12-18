@@ -6,7 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { portfolio, portfolioLabels } from "@/data/portfolio";
 import styles from "./PageTransition.module.css";
 
-const poppins = Poppins({ subsets: ["latin"], weight: "700", display: "swap", preload: false });
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "700"],
+  display: "swap",
+  preload: false,
+});
 
 export default function PageTransition() {
   const [scope, animate] = useAnimate<HTMLDivElement>();

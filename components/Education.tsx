@@ -5,6 +5,7 @@ import { Poppins } from "next/font/google";
 import { useRef } from "react";
 import { portfolio, portfolioLabels } from "@/data/portfolio";
 import Reveal from "./Reveal";
+import TextReveal from "./TextReveal";
 import styles from "./Education.module.css";
 
 const poppins = Poppins({
@@ -25,9 +26,9 @@ export default function Education() {
   return (
     <section id="education" aria-labelledby="education-title" className={`${styles.section} ${poppins.className}`}>
       <div className={styles.container}>
-        <Reveal as="h2" id="education-title" className={styles.heading}>
+        <TextReveal as="h2" id="education-title" className={styles.heading}>
           {portfolioLabels.educationHeading}
-        </Reveal>
+        </TextReveal>
 
         <div ref={timeline} className={styles.timeline}>
           <motion.div

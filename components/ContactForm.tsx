@@ -65,7 +65,7 @@ export default function ContactForm({ accessKey }: { accessKey: string }) {
         </label>
       </fieldset>
 
-      <button type="submit" className={`${styles.button} ${styles.submit}`} disabled={sending}>
+      <button type="submit" className={`${styles.button} ${styles.submit}`} disabled={sending} data-magnetic>
         {sending ? labels.contactSending : labels.contactSubmit}
       </button>
       <p role="status" className={styles.formStatus}>

@@ -6,7 +6,12 @@ import { useEffect, useId, useRef, useState } from "react";
 import { portfolio, portfolioLabels } from "@/data/portfolio";
 import styles from "./MobileMenu.module.css";
 
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "700"], display: "swap", preload: false });
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "700"],
+  display: "swap",
+  preload: false,
+});
 
 const buttonClass = "inline-grid size-11 shrink-0 place-items-center rounded-full border border-[#8a6f52] text-[11px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6f52]";
 const linkClass = "rounded-sm hover:text-[#8a6f52] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a6f52]";
@@ -86,8 +91,8 @@ export default function MobileMenu({ sections, activeSection }: MobileMenuProps)
         <div className={styles.contact}>
           <a href={`mailto:${email}`} className={linkClass}>{email}</a>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <a href={linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>{portfolioLabels.contactLinkedIn}</a>
-            <a href={github} target="_blank" rel="noopener noreferrer" className={linkClass}>{portfolioLabels.contactGitHub}</a>
+            <a href={linkedin} target="_blank" rel="noopener noreferrer" className={`${linkClass} inline-block`} data-magnetic>{portfolioLabels.contactLinkedIn}</a>
+            <a href={github} target="_blank" rel="noopener noreferrer" className={`${linkClass} inline-block`} data-magnetic>{portfolioLabels.contactGitHub}</a>
           </div>
         </div>
       </dialog>

@@ -5,6 +5,7 @@ import { Poppins } from "next/font/google";
 import { useEffect, useId, useRef, useState } from "react";
 import { portfolio, portfolioLabels, type PortfolioProject } from "@/data/portfolio";
 import Reveal from "./Reveal";
+import TextReveal from "./TextReveal";
 import styles from "./Projects.module.css";
 
 const poppins = Poppins({
@@ -60,7 +61,7 @@ function ProjectCard({ project, delay }: { project: PortfolioProject; delay: num
 
   return (
     <Reveal as="li" className={styles.slide} delay={delay} lift>
-      <article className={styles.card}>
+      <article className={styles.card} data-pointer-card>
         {hasScreenshot ? (
           <Image
             src={project.screenshotFilename}
@@ -201,7 +202,7 @@ export default function Projects() {
             <span className={styles.arrow} aria-hidden="true" />
           </button>
         )}
-        <Reveal as="h2" id="projects-title" className={styles.heading}>{labels.worksHeading}</Reveal>
+        <TextReveal as="h2" id="projects-title" className={styles.heading}>{labels.worksHeading}</TextReveal>
         <Reveal as="p" className={styles.subtitle} delay={0.05}>{labels.worksSubtitle}</Reveal>
         {edges.overflows && (
           <button

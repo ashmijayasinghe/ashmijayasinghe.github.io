@@ -86,6 +86,7 @@ export const portfolioLabels = {
   ],
   coverScroll: "Scroll",
   navigation: "Portfolio navigation",
+  pointerView: "View",
   navMenu: "Menu",
   navClose: "Close",
   about: "About",

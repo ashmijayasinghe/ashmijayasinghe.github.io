@@ -6,6 +6,7 @@ import { portfolio, portfolioLabels as labels } from "@/data/portfolio";
 import ContactForm from "./ContactForm";
 import CopyEmailButton from "./CopyEmailButton";
 import Reveal from "./Reveal";
+import TextReveal from "./TextReveal";
 import styles from "./Contact.module.css";
 
 const poppins = Poppins({
@@ -24,7 +25,7 @@ export default function Contact() {
     <section id="contact" aria-labelledby="contact-title" className={`${styles.section} ${poppins.className}`}>
       <div className={styles.container}>
         <div className={styles.content}>
-          <Reveal as="h2" id="contact-title" className={styles.heading}>{labels.contactHeading}</Reveal>
+          <TextReveal as="h2" id="contact-title" className={styles.heading}>{labels.contactHeading}</TextReveal>
           <Reveal as="p" className={styles.intro} delay={0.05}>{labels.contactIntro}</Reveal>
 
           <ul className={styles.links}>
@@ -43,13 +44,13 @@ export default function Contact() {
               </div>
             </Reveal>
             <Reveal as="li" delay={0.13} lift>
-              <a className={styles.link} href={linkedin} target="_blank" rel="noopener noreferrer">
+              <a className={styles.link} href={linkedin} target="_blank" rel="noopener noreferrer" data-magnetic>
                 <FaLinkedinIn aria-hidden="true" />
                 {labels.contactLinkedIn}
               </a>
             </Reveal>
             <Reveal as="li" delay={0.18} lift>
-              <a className={styles.link} href={github} target="_blank" rel="noopener noreferrer">
+              <a className={styles.link} href={github} target="_blank" rel="noopener noreferrer" data-magnetic>
                 <FaGithub aria-hidden="true" />
                 {labels.contactGitHub}
               </a>
@@ -58,10 +59,10 @@ export default function Contact() {
 
           {resume && resume !== "TODO" && (
             <Reveal className={styles.actions} delay={0.12}>
-              <a className={styles.button} href={resume} target="_blank" rel="noopener noreferrer">
+              <a className={styles.button} href={resume} target="_blank" rel="noopener noreferrer" data-magnetic>
                 {labels.viewResume}
               </a>
-              <a className={styles.button} href={resume} download>
+              <a className={styles.button} href={resume} download data-magnetic>
                 {labels.downloadResume}
               </a>
             </Reveal>

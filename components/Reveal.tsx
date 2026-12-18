@@ -12,9 +12,10 @@ type RevealProps = {
   children: ReactNode;
   delay?: number;
   lift?: boolean;
+  tilt?: boolean;
 };
 
-export default function Reveal({ as = "div", id, className, children, delay = 0, lift }: RevealProps) {
+export default function Reveal({ as = "div", id, className, children, delay = 0, lift, tilt }: RevealProps) {
   const reducedMotion = useReducedMotion();
   const Element = elements[as];
 
@@ -23,6 +24,9 @@ export default function Reveal({ as = "div", id, className, children, delay = 0,
       id={id}
       className={className}
       data-motion-entry=""
+      data-pointer-card={tilt ? "" : undefined}
+      transformTemplate={tilt ? (_, transform) =>
+        `${transform === "none" ? "" : transform} perspective(850px) var(--pointer-tilt, rotateX(0deg))` : undefined}
       initial={reducedMotion ? false : { opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
