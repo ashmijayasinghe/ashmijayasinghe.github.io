@@ -1,18 +1,19 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { useEffect, useState } from "react";
 import { portfolio, portfolioLabels, visibleCertifications, visibleLeadership } from "@/data/portfolio";
+import MobileMenu from "./MobileMenu";
 
 const hasCertifications = visibleCertifications.length > 0;
 const sections = (["about", "skills", "projects", "education", "leadership", "certifications", "contact"] as const)
   .filter((section) => section !== "certifications" || hasCertifications)
   .filter((section) => section !== "leadership" || visibleLeadership.length > 0);
-const compactNav = sections.length > 4;
+const menuSections = sections.map((id) => ({ id, label: portfolioLabels[id] }));
 
 export default function PortfolioNav() {
   const [activeSection, setActiveSection] = useState<(typeof sections)[number] | "top">("top");
-  const linkRow = useRef<HTMLUListElement>(null);
+  const reducedMotion = useReducedMotion();
   const { scrollY, scrollYProgress } = useScroll({ trackContentSize: true });
 
   function updateActiveSection() {
@@ -35,16 +36,14 @@ export default function PortfolioNav() {
     };
   }, []);
 
-  useEffect(() => {
-    const row = linkRow.current;
-    const current = row?.querySelector('[aria-current="location"]');
-    if (!row || !current || row.scrollWidth <= row.clientWidth) return;
-
-    const rowBounds = row.getBoundingClientRect();
-    const linkBounds = current.getBoundingClientRect();
-    if (linkBounds.right > rowBounds.right) row.scrollLeft += linkBounds.right - rowBounds.right;
-    if (linkBounds.left < rowBounds.left) row.scrollLeft -= rowBounds.left - linkBounds.left;
-  }, [activeSection]);
+  const activeUnderline = (
+    <motion.span
+      aria-hidden="true"
+      layoutId={reducedMotion ? undefined : "portfolio-nav-underline"}
+      transition={{ layout: { duration: 0.28, ease: "easeOut" } }}
+      className="pointer-events-none absolute inset-x-0 bottom-1 hidden h-px bg-[#8a6f52] md:block"
+    />
+  );
 
   return (
     <nav
@@ -54,33 +53,27 @@ export default function PortfolioNav() {
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-1 px-3 sm:gap-2 sm:px-8">
         <a
           href="#top"
-          aria-label={compactNav ? portfolio.name : undefined}
           aria-current={activeSection === "top" ? "location" : undefined}
-          className="inline-flex min-h-11 items-center rounded-sm text-xs font-extrabold tracking-wide uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-[#8a6f52] aria-[current=location]:text-[#8a6f52] sm:text-sm"
+          className="relative inline-flex min-h-11 shrink-0 items-center rounded-sm text-xs font-extrabold tracking-wide uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-[#8a6f52] aria-[current=location]:text-[#8a6f52] sm:text-sm"
         >
-          {compactNav ? (
-            <>
-              <span className="sm:hidden">{portfolio.name.split(" ")[0]}</span>
-              <span className="hidden sm:inline">{portfolio.name}</span>
-            </>
-          ) : portfolio.name}
+          {portfolio.name}
+          {activeSection === "top" && activeUnderline}
         </a>
-        <ul ref={linkRow} className={compactNav
-          ? "flex min-w-0 overflow-x-auto px-1 py-1 whitespace-nowrap [scrollbar-width:none] sm:gap-3"
-          : "flex shrink-0 sm:gap-3"}
-        >
+        <ul className="hidden shrink-0 items-center gap-3 whitespace-nowrap md:flex lg:gap-6">
           {sections.map((section) => (
             <li key={section}>
               <a
                 href={`#${section}`}
                 aria-current={activeSection === section ? "location" : undefined}
-                className={`inline-flex min-h-11 items-center rounded-sm text-xs font-semibold hover:text-[#8a6f52] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-[#8a6f52] aria-[current=location]:text-[#8a6f52] aria-[current=location]:underline aria-[current=location]:underline-offset-4 sm:px-2 sm:text-sm ${compactNav ? "px-1 max-[359px]:text-[11px]" : "px-1.5"}`}
+                className="relative inline-flex min-h-11 items-center rounded-sm text-xs font-semibold hover:text-[#8a6f52] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-[#8a6f52] aria-[current=location]:text-[#8a6f52] lg:text-sm"
               >
                 {portfolioLabels[section]}
+                {activeSection === section && activeUnderline}
               </a>
             </li>
           ))}
         </ul>
+        <MobileMenu sections={menuSections} activeSection={activeSection} />
       </div>
       <motion.div
         aria-hidden="true"

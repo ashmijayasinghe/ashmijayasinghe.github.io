@@ -1,0 +1,50 @@
+.overlay {
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  overflow: clip;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.overlay[data-page-transition] {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #fff;
+  transform: translateY(115%);
+}
+
+.panel::before {
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: min(9svh, 5rem);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: inherit;
+  content: "";
+}
+
+.label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.18em;
+  max-width: calc(100% - 2rem);
+  font-size: clamp(2.5rem, 9vw, 7rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.dot {
+  flex: 0 0 auto;
+  width: 0.14em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #cdb9a3;
+}

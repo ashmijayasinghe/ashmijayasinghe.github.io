@@ -23,6 +23,10 @@ html[data-portfolio-opening] {
   background: #000;
 }
 
+html:has(dialog[data-mobile-menu][open], [data-page-transition]) {
+  overflow: hidden;
+}
+
 html[data-portfolio-opening]:not(:has([data-preloader-screen]))::before {
   position: fixed;
   z-index: 100;
