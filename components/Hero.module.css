@@ -1,3 +1,7 @@
+.sequence {
+  background: #f8f5f1;
+}
+
 .hero {
   position: relative;
   isolation: isolate;
@@ -5,16 +9,47 @@
   overflow: clip;
   background: #fff;
   color: #000;
+  transform-origin: center top;
 }
 
-.hero::after {
+.dim {
   position: absolute;
-  z-index: 3;
-  inset: auto 0 0;
-  height: 120px;
-  background: linear-gradient(to bottom, transparent, #fff);
+  z-index: 5;
+  inset: 0;
+  background: #000;
   pointer-events: none;
-  content: "";
+}
+
+.overlap {
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+  border-radius: clamp(2.5rem, 7vw, 7rem) clamp(2.5rem, 7vw, 7rem) 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero {
+    position: sticky;
+    top: var(--nav-height);
+  }
+
+  .overlap {
+    min-height: calc(100svh - var(--nav-height));
+  }
+
+  .overlap > section {
+    min-height: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    transform: none !important;
+  }
+
+  .dim {
+    display: none;
+  }
 }
 
 .background,

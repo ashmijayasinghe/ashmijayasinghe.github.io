@@ -216,6 +216,18 @@
   font-size: 0.75rem;
 }
 
+.location {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.location time {
+  padding-inline-start: 0.5rem;
+  border-inline-start: 1px solid #cdb9a3;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (min-width: 50rem) {
   .section {
     display: grid;

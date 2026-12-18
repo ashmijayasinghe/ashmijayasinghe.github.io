@@ -23,7 +23,7 @@ html[data-portfolio-opening] {
   background: #000;
 }
 
-html:has(dialog[data-mobile-menu][open], [data-page-transition]) {
+html:has(dialog[open], [data-page-transition]) {
   overflow: hidden;
 }
 
@@ -33,12 +33,6 @@ html[data-portfolio-opening]:not(:has([data-preloader-screen]))::before {
   inset: 0;
   background: #000;
   content: "";
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
 }
 
 @media (prefers-reduced-motion: reduce), (scripting: none) {

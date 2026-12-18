@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { LuMail } from "react-icons/lu";
 import { portfolio, portfolioLabels as labels } from "@/data/portfolio";
+import ColomboClock from "./ColomboClock";
 import ContactForm from "./ContactForm";
 import CopyEmailButton from "./CopyEmailButton";
 import Reveal from "./Reveal";
@@ -90,6 +91,7 @@ export function ContactFooter() {
   return (
     <footer className={`${styles.footer} ${poppins.className}`}>
       <p>&copy; {new Date().getUTCFullYear()} {portfolio.name}</p>
+      <p className={styles.location}>{labels.footerLocation}<ColomboClock /></p>
     </footer>
   );
 }

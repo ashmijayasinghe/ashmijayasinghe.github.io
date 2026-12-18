@@ -4,6 +4,7 @@ import { useAnimate } from "motion/react";
 import { Poppins } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 import { portfolio, portfolioLabels } from "@/data/portfolio";
+import useSmoothScroll from "./useSmoothScroll";
 import styles from "./PageTransition.module.css";
 
 const poppins = Poppins({
@@ -15,6 +16,7 @@ const poppins = Poppins({
 
 export default function PageTransition() {
   const [scope, animate] = useAnimate<HTMLDivElement>();
+  const scroller = useSmoothScroll();
   const busy = useRef(false);
   const [label, setLabel] = useState<string>();
 
@@ -23,7 +25,11 @@ export default function PageTransition() {
       const scrollToSection = (behavior: ScrollBehavior) => {
         if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
         target.focus({ preventScroll: true });
-        target.scrollIntoView({ block: "start", behavior });
+        if (behavior === "instant" && scroller.current) {
+          scroller.current.scrollTo(target, { immediate: true, force: true });
+        } else {
+          target.scrollIntoView({ block: "start", behavior });
+        }
       };
 
       if (matchMedia("(prefers-reduced-motion: reduce)").matches || !scope.current) {
@@ -87,7 +93,7 @@ export default function PageTransition() {
 
     document.addEventListener("click", handleClick, true);
     return () => document.removeEventListener("click", handleClick, true);
-  }, [animate, scope]);
+  }, [animate, scope, scroller]);
 
   return (
     <div aria-hidden="true" className={styles.overlay} data-page-transition={label ? "" : undefined}>

@@ -1,0 +1,60 @@
+.strip {
+  overflow: clip;
+  padding-block: clamp(0.875rem, 2.5vw, 1.35rem);
+  color: #f8f5f1;
+  background: #000;
+  font-size: clamp(0.875rem, 1.85vw, 1.375rem);
+  font-weight: 700;
+}
+
+.staticText {
+  padding-inline: 1.25rem;
+  text-align: center;
+}
+
+.track {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .staticText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: marquee 44s linear infinite;
+  }
+
+  .strip:hover .track {
+    animation-play-state: paused;
+  }
+
+  .group {
+    display: flex;
+    flex: 0 0 auto;
+    min-width: 100vw;
+    justify-content: space-around;
+    white-space: nowrap;
+  }
+
+  .group span {
+    margin-inline-start: 1.25rem;
+  }
+
+  .group span::after {
+    margin-inline-start: 1.25rem;
+    color: #cdb9a3;
+    content: "·";
+  }
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}

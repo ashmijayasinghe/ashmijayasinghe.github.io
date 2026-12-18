@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { Poppins } from "next/font/google";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { useCallback, useState, type PointerEvent } from "react";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { useCallback, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { portfolio, portfolioLabels } from "@/data/portfolio";
 import Preloader from "./Preloader";
 import styles from "./Hero.module.css";
@@ -40,11 +40,15 @@ const letterPositions = [
   { x: 445, y: 116, size: 72, rotation: 7, lowercase: true },
 ];
 
-export default function Hero() {
+export default function Hero({ children }: { children: ReactNode }) {
   const { heroTitle, name, year } = portfolio;
   const reducedMotion = useReducedMotion();
   const [ready, setReady] = useState(false);
   const startCover = useCallback(() => setReady(true), []);
+  const overlap = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: overlap, offset: ["start end", "start start"] });
+  const coverScale = useTransform(scrollYProgress, [0, 0.93], [1, 0.94]);
+  const coverDim = useTransform(scrollYProgress, [0, 0.93], [0, 0.28]);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const smoothX = useSpring(pointerX, parallaxSpring);
@@ -80,95 +84,106 @@ export default function Hero() {
     pointerY.set(0);
   }
 
+  const cover = (
+    <motion.section
+      className={`${styles.hero} ${poppins.className}`}
+      style={reducedMotion ? undefined : { scale: coverScale }}
+      aria-labelledby="hero-title"
+      onPointerMove={moveParallax}
+      onPointerLeave={resetParallax}
+    >
+      <div className={styles.background} aria-hidden="true">
+        {blobs.map(({ className, x, y, duration }) => (
+          <motion.span
+            key={className}
+            className={`${styles.blob} ${className}`}
+            animate={ready && !reducedMotion ? { x, y, scale: [1, 1.13, 0.98, 1] } : { x: 0, y: 0, scale: 1 }}
+            transition={ready && !reducedMotion ? { duration, repeat: Infinity, ease: "easeInOut" } : { duration: 0 }}
+          />
+        ))}
+        <span className={styles.grain} />
+      </div>
+      <div className={styles.stage}>
+        <div className={styles.artwork}>
+          <h1 id="hero-title" className={styles.title}>
+            <span className="sr-only">{heroTitle}</span>
+            <motion.span
+              className={styles.letters}
+              aria-hidden="true"
+              style={reducedMotion ? undefined : { x: lettersX, y: lettersY }}
+            >
+              {Array.from(heroTitle, (letter, index) => {
+                const position = letterPositions[index];
+
+                return (
+                  <span
+                    key={`${letter}-${index}`}
+                    className={styles.letter}
+                    style={{
+                      left: `${(position.x / referenceWidth) * 100}%`,
+                      top: `${(position.y / referenceHeight) * 100}%`,
+                      fontSize: `${(position.size / referenceWidth) * 100}cqw`,
+                      rotate: `${position.rotation}deg`,
+                    }}
+                  >
+                    <motion.span
+                      className="block"
+                      data-motion-entry=""
+                      initial={reducedMotion ? false : { opacity: 0, y: -30 }}
+                      animate={reducedMotion ? { opacity: 1, y: 0 } : ready ? { opacity: [0, 1, 1], y: [-30, 4, 0] } : undefined}
+                      transition={reducedMotion ? { duration: 0 } : {
+                        duration: letterDuration,
+                        delay: index * letterStagger,
+                        times: [0, 0.75, 1],
+                        ease: "easeOut",
+                      }}
+                    >
+                      {position.lowercase ? letter.toLowerCase() : letter.toUpperCase()}
+                    </motion.span>
+                  </span>
+                );
+              })}
+            </motion.span>
+          </h1>
+          <motion.p className={styles.year} data-motion-entry="" {...fadeUp(detailsDelay, 10, 0.4)}>{year}</motion.p>
+          <motion.p className={styles.name} data-motion-entry="" {...fadeUp(detailsDelay, 10, 0.4)}>{name}</motion.p>
+        </div>
+
+        <motion.div className={styles.portrait} style={reducedMotion ? undefined : { x: photoX, y: photoY }}>
+          <MotionImage
+            className={styles.portraitImage}
+            data-motion-entry=""
+            {...fadeUp(portraitDelay, 24, photoDuration)}
+            src="/me.png"
+            alt={name}
+            width={864}
+            height={1152}
+            preload
+          />
+        </motion.div>
+      </div>
+      <a className={styles.scrollCue} href="#about">
+        {portfolioLabels.coverScroll}
+        <motion.span
+          aria-hidden="true"
+          className={styles.scrollLine}
+          animate={ready && !reducedMotion ? { scaleY: [0.45, 1, 0.45] } : { scaleY: 1 }}
+          transition={ready && !reducedMotion ? { duration: 1.5, repeat: Infinity, ease: "easeInOut" } : { duration: 0 }}
+        />
+      </a>
+      <motion.div aria-hidden="true" className={styles.dim} style={{ opacity: reducedMotion ? 0 : coverDim }} />
+    </motion.section>
+  );
+
   return (
     <>
       <Preloader fontClassName={poppins.className} onComplete={startCover} />
-      <section
-        className={`${styles.hero} ${poppins.className}`}
-        aria-labelledby="hero-title"
-        onPointerMove={moveParallax}
-        onPointerLeave={resetParallax}
-      >
-        <div className={styles.background} aria-hidden="true">
-          {blobs.map(({ className, x, y, duration }) => (
-            <motion.span
-              key={className}
-              className={`${styles.blob} ${className}`}
-              animate={ready && !reducedMotion ? { x, y, scale: [1, 1.13, 0.98, 1] } : { x: 0, y: 0, scale: 1 }}
-              transition={ready && !reducedMotion ? { duration, repeat: Infinity, ease: "easeInOut" } : { duration: 0 }}
-            />
-          ))}
-          <span className={styles.grain} />
+      <div className={styles.sequence}>
+        {cover}
+        <div ref={overlap} className={styles.overlap}>
+          {children}
         </div>
-        <div className={styles.stage}>
-          <div className={styles.artwork}>
-            <h1 id="hero-title" className={styles.title}>
-              <span className="sr-only">{heroTitle}</span>
-              <motion.span
-                className={styles.letters}
-                aria-hidden="true"
-                style={reducedMotion ? undefined : { x: lettersX, y: lettersY }}
-              >
-                {Array.from(heroTitle, (letter, index) => {
-                  const position = letterPositions[index];
-
-                  return (
-                    <span
-                      key={`${letter}-${index}`}
-                      className={styles.letter}
-                      style={{
-                        left: `${(position.x / referenceWidth) * 100}%`,
-                        top: `${(position.y / referenceHeight) * 100}%`,
-                        fontSize: `${(position.size / referenceWidth) * 100}cqw`,
-                        rotate: `${position.rotation}deg`,
-                      }}
-                    >
-                      <motion.span
-                        className="block"
-                        data-motion-entry=""
-                        initial={reducedMotion ? false : { opacity: 0, y: -30 }}
-                        animate={reducedMotion ? { opacity: 1, y: 0 } : ready ? { opacity: [0, 1, 1], y: [-30, 4, 0] } : undefined}
-                        transition={reducedMotion ? { duration: 0 } : {
-                          duration: letterDuration,
-                          delay: index * letterStagger,
-                          times: [0, 0.75, 1],
-                          ease: "easeOut",
-                        }}
-                      >
-                        {position.lowercase ? letter.toLowerCase() : letter.toUpperCase()}
-                      </motion.span>
-                    </span>
-                  );
-                })}
-              </motion.span>
-            </h1>
-            <motion.p className={styles.year} data-motion-entry="" {...fadeUp(detailsDelay, 10, 0.4)}>{year}</motion.p>
-            <motion.p className={styles.name} data-motion-entry="" {...fadeUp(detailsDelay, 10, 0.4)}>{name}</motion.p>
-          </div>
-
-          <motion.div className={styles.portrait} style={reducedMotion ? undefined : { x: photoX, y: photoY }}>
-            <MotionImage
-              className={styles.portraitImage}
-              data-motion-entry=""
-              {...fadeUp(portraitDelay, 24, photoDuration)}
-              src="/me.png"
-              alt={name}
-              width={864}
-              height={1152}
-              preload
-            />
-          </motion.div>
-        </div>
-        <a className={styles.scrollCue} href="#about">
-          {portfolioLabels.coverScroll}
-          <motion.span
-            aria-hidden="true"
-            className={styles.scrollLine}
-            animate={ready && !reducedMotion ? { scaleY: [0.45, 1, 0.45] } : { scaleY: 1 }}
-            transition={ready && !reducedMotion ? { duration: 1.5, repeat: Infinity, ease: "easeInOut" } : { duration: 0 }}
-          />
-        </a>
-      </section>
+      </div>
     </>
   );
 }

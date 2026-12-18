@@ -85,6 +85,8 @@ export const portfolioLabels = {
     { text: "Hola", lang: "es" },
   ],
   coverScroll: "Scroll",
+  marquee: "Business Analysis · UI/UX · Software Engineering · Open to internships",
+  footerLocation: "Based in Sri Lanka",
   navigation: "Portfolio navigation",
   pointerView: "View",
   navMenu: "Menu",

@@ -4,6 +4,7 @@ import Contact, { ContactFooter } from "@/components/Contact";
 import Education from "@/components/Education";
 import Hero from "@/components/Hero";
 import Leadership from "@/components/Leadership";
+import Marquee from "@/components/Marquee";
 import PageTransition from "@/components/PageTransition";
 import PointerInteractions from "@/components/PointerInteractions";
 import PortfolioNav from "@/components/PortfolioNav";
@@ -17,10 +18,12 @@ export default function Home() {
       <PageTransition />
       <PointerInteractions />
       <main id="top">
-        <Hero />
-        <About />
+        <Hero>
+          <About />
+        </Hero>
         <Skills />
         <Projects />
+        <Marquee />
         <Education />
         <Leadership />
         <Certifications />
