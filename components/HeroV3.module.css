@@ -1,0 +1,235 @@
+.theme {
+  --cover-font: var(--font-inter-tight), sans-serif;
+  --cover-background: #cdb9a3;
+  --cover-light: #e6d9ca;
+  --cover-name: #fbf8f3;
+  --cover-text: #171513;
+  --cover-pill: #171513;
+  --cover-pill-text: #fbf8f3;
+  --cover-globe: #8a6f52;
+
+  color: var(--cover-text);
+  font-family: var(--cover-font);
+  font-weight: 500;
+}
+
+.sequence {
+  margin-block-start: calc(-1 * var(--nav-height));
+}
+
+.cover {
+  position: relative;
+  height: 100svh;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 29%, var(--cover-light), var(--cover-background) 68%);
+}
+
+.portraitPosition,
+.portrait {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.portraitPosition {
+  z-index: 1;
+}
+
+.portrait {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+
+.portrait img {
+  width: auto;
+  max-width: none;
+  height: 100svh;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.name {
+  --name-gap: clamp(3rem, 9vw, 9rem);
+
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 5svh;
+  color: var(--cover-name);
+  font-size: 15vw;
+  line-height: 0.91;
+  letter-spacing: -0.04em;
+  pointer-events: none;
+}
+
+.nameTrack {
+  position: relative;
+  inset-inline-start: 50%;
+  display: flex;
+  width: max-content;
+  translate: calc(-100% / 6 + var(--name-gap) / 2) 0;
+}
+
+.nameUnit {
+  display: flex;
+  flex: 0 0 auto;
+  padding-inline-end: var(--name-gap);
+  white-space: nowrap;
+}
+
+.letterMask {
+  display: block;
+  overflow: hidden;
+}
+
+.letterMask > span {
+  display: block;
+}
+
+.details {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+
+.location {
+  position: absolute;
+  inset: 50% auto auto 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 1.15vw, 1.25rem);
+  padding: 0.6rem 0.65rem 0.6rem clamp(1rem, 2.1vw, 2rem);
+  border-radius: 0 999px 999px 0;
+  color: var(--cover-pill-text);
+  background: var(--cover-pill);
+  font-size: clamp(0.875rem, 1.23vw, 1.15rem);
+  line-height: 1.15;
+  translate: 0 -50%;
+  pointer-events: auto;
+}
+
+.line {
+  display: block;
+}
+
+.globe {
+  display: grid;
+  width: clamp(2.5rem, 4vw, 4rem);
+  aspect-ratio: 1;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cover-globe);
+}
+
+.globe svg {
+  width: 52%;
+  height: auto;
+  stroke-width: 1.35;
+}
+
+.role {
+  position: absolute;
+  inset-block-start: 42%;
+  inset-inline-end: 4.75vw;
+  color: var(--cover-name);
+  font-size: 2.6vw;
+  line-height: 1.14;
+  white-space: nowrap;
+  text-shadow: 0 1px 0.75em rgb(23 21 19 / 30%);
+}
+
+.role svg {
+  width: 0.73em;
+  height: auto;
+  margin-block-end: 0.65em;
+}
+
+.coverNav {
+  border-color: transparent;
+  background: transparent;
+}
+
+.coverNav[data-past-cover] {
+  border-color: var(--cover-background);
+  background: var(--cover-name);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover {
+    position: sticky;
+    top: 0;
+  }
+
+  .coverNav {
+    transition: background-color 240ms ease, border-color 240ms ease;
+  }
+
+  .navContent {
+    transition: opacity 400ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  :global(body:has([data-hero-v3]:not([data-hero-nav-ready]))) .coverNav:not(:focus-within) .navContent {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .portrait img {
+    height: 78svh;
+  }
+
+  .name {
+    inset-block-end: 6svh;
+    font-size: 22vw;
+  }
+
+  .details {
+    inset: calc(var(--nav-height) + 0.75rem) 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .location {
+    position: static;
+    padding: 0.4rem 0.45rem 0.4rem 0.75rem;
+    font-size: 0.75rem;
+    translate: none;
+  }
+
+  .globe {
+    width: 2rem;
+  }
+
+  .role {
+    position: static;
+    margin-inline-end: 0.85rem;
+    font-size: clamp(0.75rem, 3.55vw, 1.25rem);
+  }
+
+  .role svg {
+    margin-block-end: 0.25em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .nameTrack {
+    translate: -50% 0;
+    transform: none !important;
+  }
+
+  .nameUnit {
+    padding-inline-end: 0;
+  }
+
+  .nameUnit:not(:first-child) {
+    display: none;
+  }
+}

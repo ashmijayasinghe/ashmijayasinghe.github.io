@@ -19,9 +19,10 @@ const linkClass = "rounded-sm hover:text-[#8a6f52] focus-visible:outline-2 focus
 type MobileMenuProps = {
   sections: ReadonlyArray<{ id: string; label: string }>;
   activeSection: string;
+  brand?: string;
 };
 
-export default function MobileMenu({ sections, activeSection }: MobileMenuProps) {
+export default function MobileMenu({ sections, activeSection, brand }: MobileMenuProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const dialogId = useId();
@@ -65,7 +66,7 @@ export default function MobileMenu({ sections, activeSection }: MobileMenuProps)
         onClose={() => setOpen(false)}
       >
         <div className="flex h-[var(--nav-height)] shrink-0 items-center justify-between px-3 sm:px-8">
-          <a href="#top" className={`${linkClass} text-xs font-bold tracking-wide uppercase`}>{portfolio.name}</a>
+          <a href="#top" className={`${linkClass} text-xs ${brand ? "font-medium" : "font-bold tracking-wide uppercase"}`}>{brand ?? portfolio.name}</a>
           <button ref={closeButton} type="button" className={buttonClass} onClick={() => dialog.current?.close()}>
             {portfolioLabels.navClose}
           </button>

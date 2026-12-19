@@ -2,7 +2,7 @@ import About from "@/components/About";
 import Certifications from "@/components/Certifications";
 import Contact, { ContactFooter } from "@/components/Contact";
 import Education from "@/components/Education";
-import Hero from "@/components/Hero";
+import HeroV3 from "@/components/HeroV3";
 import Leadership from "@/components/Leadership";
 import Marquee from "@/components/Marquee";
 import PageTransition from "@/components/PageTransition";
@@ -14,13 +14,13 @@ import Skills from "@/components/Skills";
 export default function Home() {
   return (
     <>
-      <PortfolioNav />
+      <PortfolioNav editorial />
       <PageTransition />
       <PointerInteractions />
       <main id="top">
-        <Hero>
+        <HeroV3>
           <About />
-        </Hero>
+        </HeroV3>
         <Skills />
         <Projects />
         <Marquee />
