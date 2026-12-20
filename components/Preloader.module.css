@@ -43,7 +43,7 @@
   align-items: center;
   gap: 0.4em;
   opacity: 0;
-  animation: greeting 200ms steps(1, end) var(--greeting-delay);
+  animation: greeting var(--greeting-duration) steps(1, end) var(--greeting-delay);
 }
 
 .greeting::before {

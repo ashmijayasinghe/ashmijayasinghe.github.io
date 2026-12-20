@@ -1,14 +1,11 @@
 "use client";
 
-import { Noto_Sans_Sinhala, Noto_Sans_Tamil } from "next/font/google";
 import { motion } from "motion/react";
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import { portfolio, portfolioLabels } from "@/data/portfolio";
 import styles from "./Preloader.module.css";
 
-const sinhala = Noto_Sans_Sinhala({ weight: "700", subsets: ["sinhala"], display: "swap" });
-const tamil = Noto_Sans_Tamil({ weight: "700", subsets: ["tamil"], display: "swap" });
-const greetingDuration = 200;
+const greetingDuration = 300;
 const exitAt = 1600;
 
 export default function Preloader({ fontClassName, onComplete }: { fontClassName: string; onComplete: () => void }) {
@@ -51,12 +48,12 @@ export default function Preloader({ fontClassName, onComplete }: { fontClassName
       transition={{ duration: 0.53, ease: [0.76, 0, 0.24, 1] }}
       onAnimationComplete={() => { if (leaving) complete(); }}
     >
-      <div className={styles.messages}>
+      <div className={styles.messages} style={{ "--greeting-duration": `${greetingDuration}ms` } as CSSProperties}>
         {portfolioLabels.openingGreetings.map(({ text, lang }, index) => (
           <span
             key={lang}
             lang={lang}
-            className={`${styles.greeting} ${lang === "si" ? sinhala.className : lang === "ta" ? tamil.className : ""}`}
+            className={styles.greeting}
             style={{ "--greeting-delay": `${index * greetingDuration}ms` } as CSSProperties}
           >
             {text}

@@ -78,8 +78,6 @@ export type Portfolio = {
 export const portfolioLabels = {
   openingGreetings: [
     { text: "Hello", lang: "en" },
-    { text: "ආයුබෝවන්", lang: "si" },
-    { text: "வணக்கம்", lang: "ta" },
     { text: "Bonjour", lang: "fr" },
     { text: "Ciao", lang: "it" },
     { text: "Hola", lang: "es" },
