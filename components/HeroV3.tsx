@@ -4,18 +4,18 @@ import Image from "next/image";
 import { Poppins } from "next/font/google";
 import { LuArrowDownRight, LuGlobe } from "react-icons/lu";
 import { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useSpring, useVelocity } from "motion/react";
-import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { portfolio, portfolioLabels as labels } from "@/data/portfolio";
 import Preloader from "./Preloader";
 import { heroV3Font } from "./heroV3Font";
 import coverStyles from "./Hero.module.css";
 import styles from "./HeroV3.module.css";
 
-const letters = Array.from(portfolio.name);
+const words = portfolio.name.split(" ");
 const openingFont = Poppins({ subsets: ["latin"], weight: "800", display: "swap" });
-const stagger = 0.035;
+const wordStagger = 0.525;
 const entrance = { duration: 0.52, ease: [0.22, 1, 0.36, 1] } as const;
-const nameDuration = (letters.length - 1) * stagger + entrance.duration;
+const nameDuration = (words.length - 1) * wordStagger + entrance.duration;
 const photoDelay = nameDuration;
 const pillDelay = photoDelay + 0.52;
 
@@ -55,18 +55,21 @@ function NameMarquee({ ready, reducedMotion }: { ready: boolean; reducedMotion: 
       <motion.div className={styles.nameTrack} style={reducedMotion ? undefined : { x }}>
         {[0, 1, 2].map((copy) => (
           <span key={copy} ref={copy === 0 ? unit : undefined} className={styles.nameUnit}>
-            {letters.map((letter, index) => (
-              <span className={styles.letterMask} key={index}>
-                <motion.span
-                  data-motion-entry=""
-                  initial={{ y: "108%" }}
-                  animate={ready || reducedMotion ? { y: "0%" } : undefined}
-                  transition={reducedMotion ? { duration: 0 } : { ...entrance, delay: index * stagger }}
-                  onAnimationComplete={copy === 0 && index === letters.length - 1 ? () => setEntered(true) : undefined}
-                >
-                  {letter === " " ? "\u00a0" : letter}
-                </motion.span>
-              </span>
+            {entered ? <span className={styles.wordMask}>{portfolio.name}</span> : words.map((word, index) => (
+              <Fragment key={index}>
+                {index > 0 && " "}
+                <span className={styles.wordMask}>
+                  <motion.span
+                    data-motion-entry=""
+                    initial={{ y: "108%" }}
+                    animate={ready || reducedMotion ? { y: "0%" } : undefined}
+                    transition={reducedMotion ? { duration: 0 } : { ...entrance, delay: index * wordStagger }}
+                    onAnimationComplete={copy === 0 && index === words.length - 1 ? () => setEntered(true) : undefined}
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+              </Fragment>
             ))}
           </span>
         ))}

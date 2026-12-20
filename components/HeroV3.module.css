@@ -23,6 +23,9 @@
   isolation: isolate;
   overflow: hidden;
   background: radial-gradient(ellipse at 50% 29%, var(--cover-light), var(--cover-background) 68%);
+  font-weight: 400;
+  font-synthesis: none;
+  font-kerning: normal;
 }
 
 .portraitPosition,
@@ -58,8 +61,8 @@
   inset: auto 0 5svh;
   color: var(--cover-name);
   font-size: 15vw;
-  line-height: 0.91;
-  letter-spacing: -0.04em;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
   pointer-events: none;
 }
 
@@ -72,18 +75,19 @@
 }
 
 .nameUnit {
-  display: flex;
+  display: block;
   flex: 0 0 auto;
   padding-inline-end: var(--name-gap);
   white-space: nowrap;
 }
 
-.letterMask {
-  display: block;
+.wordMask {
+  display: inline-block;
   overflow: hidden;
+  vertical-align: top;
 }
 
-.letterMask > span {
+.wordMask > span {
   display: block;
 }
 
@@ -136,7 +140,8 @@
   inset-inline-end: 4.75vw;
   color: var(--cover-name);
   font-size: 2.6vw;
-  line-height: 1.14;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   text-shadow: 0 1px 0.75em rgb(23 21 19 / 30%);
 }
