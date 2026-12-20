@@ -160,9 +160,8 @@ export const portfolio: Portfolio = {
     linkedin: "https://www.linkedin.com/in/ashmi-jayasinghe-81aa80359",
     resumeUrl: "",
     contactImage: "/me.webp",
-    web3formsKey: "",
-  },
-  skills: [
+    web3formsKey: "a465a5ef-305b-49df-ad0e-c45a0b121276",  },
+    skills: [
     {
       id: "analysis",
       title: "Business Analysis",

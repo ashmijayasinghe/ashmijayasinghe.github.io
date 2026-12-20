@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Poppins } from "next/font/google";
 import { LuArrowDownRight, LuGlobe } from "react-icons/lu";
-import { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useSpring, useVelocity } from "motion/react";
+import { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
 import { Fragment, useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { portfolio, portfolioLabels as labels } from "@/data/portfolio";
 import Preloader from "./Preloader";
@@ -21,20 +21,32 @@ const pillDelay = photoDelay + 0.52;
 
 function NameMarquee({ ready, reducedMotion }: { ready: boolean; reducedMotion: boolean }) {
   const [entered, setEntered] = useState(false);
+  const name = useRef<HTMLDivElement>(null);
   const unit = useRef<HTMLSpanElement>(null);
+  const baseline = useRef<HTMLSpanElement>(null);
   const width = useRef(0);
   const direction = useRef(1);
   const x = useMotionValue(0);
   const { scrollY } = useScroll();
+  const y = useTransform(scrollY, (position) => `max(-6vh, ${-Math.max(0, position) * 0.12}px)`);
   const velocity = useSpring(useVelocity(scrollY), { stiffness: 240, damping: 41 });
 
   useEffect(() => {
     const element = unit.current;
-    if (!element) return;
-    width.current = element.offsetWidth;
-    const observer = new ResizeObserver(([entry]) => {
-      width.current = entry.borderBoxSize[0]?.inlineSize ?? element.offsetWidth;
-    });
+    const marker = baseline.current;
+    const viewport = name.current;
+    if (!element || !marker || !viewport) return;
+
+    function measure() {
+      if (!element || !marker || !viewport) return;
+      const bounds = element.getBoundingClientRect();
+      width.current = bounds.width;
+      const baselineOffset = bounds.bottom - marker.getBoundingClientRect().top;
+      viewport.style.setProperty("--name-baseline-offset", `${baselineOffset}px`);
+    }
+
+    measure();
+    const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
@@ -51,7 +63,7 @@ function NameMarquee({ ready, reducedMotion }: { ready: boolean; reducedMotion: 
   });
 
   return (
-    <div className={styles.name} aria-hidden="true">
+    <motion.div ref={name} className={styles.name} aria-hidden="true" style={reducedMotion ? undefined : { y }}>
       <motion.div className={styles.nameTrack} style={reducedMotion ? undefined : { x }}>
         {[0, 1, 2].map((copy) => (
           <span key={copy} ref={copy === 0 ? unit : undefined} className={styles.nameUnit}>
@@ -71,10 +83,11 @@ function NameMarquee({ ready, reducedMotion }: { ready: boolean; reducedMotion: 
                 </span>
               </Fragment>
             ))}
+            <span ref={copy === 0 ? baseline : undefined} className={styles.baselineMarker} />
           </span>
         ))}
       </motion.div>
-    </div>
+    </motion.div>
   );
 }
 

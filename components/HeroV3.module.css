@@ -10,7 +10,9 @@
 
   color: var(--cover-text);
   font-family: var(--cover-font);
-  font-weight: 500;
+  font-weight: 400;
+  font-synthesis: none;
+  font-kerning: normal;
 }
 
 .sequence {
@@ -23,9 +25,6 @@
   isolation: isolate;
   overflow: hidden;
   background: radial-gradient(ellipse at 50% 29%, var(--cover-light), var(--cover-background) 68%);
-  font-weight: 400;
-  font-synthesis: none;
-  font-kerning: normal;
 }
 
 .portraitPosition,
@@ -58,11 +57,13 @@
 
   position: absolute;
   z-index: 2;
-  inset: auto 0 5svh;
+  inset: auto 0 calc(9.7vh - var(--name-baseline-offset, 0.1em));
   color: var(--cover-name);
-  font-size: 15vw;
+  font-size: 14.7vw;
+  font-weight: 350;
   line-height: 0.9;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
   pointer-events: none;
 }
 
@@ -78,7 +79,13 @@
   display: block;
   flex: 0 0 auto;
   padding-inline-end: var(--name-gap);
-  white-space: nowrap;
+}
+
+.baselineMarker {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
 }
 
 .wordMask {
@@ -141,7 +148,8 @@
   color: var(--cover-name);
   font-size: 2.6vw;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-weight: 350;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   text-shadow: 0 1px 0.75em rgb(23 21 19 / 30%);
 }
@@ -160,6 +168,11 @@
 .coverNav[data-past-cover] {
   border-color: var(--cover-background);
   background: var(--cover-name);
+}
+
+.coverNav .navContent > :is(a, button),
+.coverNav .navContent > ul a {
+  font-weight: inherit;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -187,11 +200,6 @@
 @media (max-width: 47.999rem) {
   .portrait img {
     height: 78svh;
-  }
-
-  .name {
-    inset-block-end: 6svh;
-    font-size: 22vw;
   }
 
   .details {
